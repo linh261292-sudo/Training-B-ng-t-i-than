@@ -1,0 +1,1984 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Đào Tạo VHV Băng Tải Than – NMND Sông Hậu 1</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #1B3A6B;
+  --blue: #0083C7;
+  --green: #00B050;
+  --light-green: #E8F8EE;
+  --bg1: #EBF5FB;
+  --bg2: #D6EAF8;
+  --bg3: #F0F9FF;
+  --white: #FFFFFF;
+  --text: #1B3A6B;
+  --text-light: #4A6FA5;
+  --border: #B3D4F0;
+  --card: rgba(255,255,255,0.88);
+  --shadow: 0 4px 24px rgba(27,58,107,0.10);
+  --sidebar-w: 264px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+  background: var(--bg1);
+  color: var(--text);
+  display: flex;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+/* ── SIDEBAR ── */
+#sidebar {
+  width: var(--sidebar-w);
+  min-width: var(--sidebar-w);
+  height: 100dvh;
+  background: var(--white);
+  border-right: 1.5px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 2px 0 16px rgba(27,58,107,0.07);
+  z-index: 100;
+}
+#sidebar-logo {
+  padding: 18px 16px 12px;
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 10px;
+}
+#sidebar-logo svg { width: 44px; height: 44px; flex-shrink: 0; }
+#sidebar-logo-text { line-height: 1.2; }
+#sidebar-logo-text .s1 { font-family: 'Sora', sans-serif; font-size: 10px; font-weight: 700; color: var(--navy); letter-spacing: 0.05em; }
+#sidebar-logo-text .s2 { font-size: 9px; color: var(--text-light); }
+#sidebar-title {
+  padding: 10px 16px 6px;
+  font-family: 'Sora', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--text-light);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--border);
+}
+#sidebar-nav {
+  flex: 1;
+  overflow-y: auto;
+  padding: 6px 0;
+}
+#sidebar-nav::-webkit-scrollbar { width: 4px; }
+#sidebar-nav::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+.nav-item {
+  display: flex; align-items: center; gap: 8px;
+  padding: 7px 14px;
+  cursor: pointer;
+  transition: background 0.18s, color 0.18s;
+  border-left: 3px solid transparent;
+  font-size: clamp(10px, 1.1vw, 12px);
+  color: var(--text-light);
+  line-height: 1.3;
+}
+.nav-item:hover { background: var(--bg1); color: var(--navy); }
+.nav-item.active {
+  background: linear-gradient(90deg, #EBF5FB 0%, #F0F9FF 100%);
+  color: var(--navy);
+  border-left-color: var(--green);
+  font-weight: 600;
+}
+.nav-num {
+  min-width: 22px; height: 22px; border-radius: 50%;
+  background: var(--bg1);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px; font-weight: 700; color: var(--text-light);
+  flex-shrink: 0; transition: background 0.18s, color 0.18s;
+}
+.nav-item.active .nav-num { background: var(--green); color: #fff; }
+
+/* ── MAIN ── */
+#main {
+  flex: 1;
+  height: 100dvh;
+  overflow-y: scroll;
+  scroll-snap-type: y mandatory;
+}
+#main::-webkit-scrollbar { width: 6px; }
+#main::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+/* ── SLIDE ── */
+.slide {
+  height: 100dvh;
+  scroll-snap-align: start;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Ken Burns background */
+.kb-layer {
+  position: absolute; inset: 0; z-index: 0;
+  background: linear-gradient(135deg, #EBF5FB 0%, #D6EAF8 40%, #E8F5E9 100%);
+}
+.kb-layer::after {
+  content: '';
+  position: absolute; inset: -8%;
+  background: inherit;
+  animation: kb 18s ease-in-out infinite alternate;
+}
+@keyframes kb {
+  0%   { transform: scale(1.0) translate(0,0); }
+  50%  { transform: scale(1.08) translate(-2%, 1%); }
+  100% { transform: scale(1.05) translate(2%,-1%); }
+}
+
+/* Ambient orbs */
+.orb {
+  position: absolute; z-index: 1; border-radius: 50%;
+  filter: blur(60px); opacity: 0.25; pointer-events: none;
+}
+.orb-1 { width: 380px; height: 380px; background: radial-gradient(circle, #0083C7 0%, transparent 70%); top: -80px; right: -60px; animation: orbf 12s ease-in-out infinite alternate; }
+.orb-2 { width: 300px; height: 300px; background: radial-gradient(circle, #00B050 0%, transparent 70%); bottom: -60px; left: -40px; animation: orbf 15s ease-in-out infinite alternate-reverse; }
+.orb-3 { width: 200px; height: 200px; background: radial-gradient(circle, #1B3A6B 0%, transparent 70%); top: 40%; left: 40%; animation: orbf 10s ease-in-out infinite alternate; }
+@keyframes orbf { 0% { transform: scale(1); } 100% { transform: scale(1.2) translate(8%, -6%); } }
+
+/* Slide overlay & content */
+.slide-overlay {
+  position: absolute; inset: 0; z-index: 2;
+  background: linear-gradient(135deg, rgba(255,255,255,0.72) 0%, rgba(235,245,251,0.65) 100%);
+}
+.slide-content {
+  position: relative; z-index: 3;
+  display: flex; flex-direction: column;
+  height: 100%; padding: clamp(20px,3vh,36px) clamp(20px,3vw,48px);
+  max-width: 1100px; margin: 0 auto; width: 100%;
+}
+
+/* Reveal animations */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.reveal.visible { opacity: 1; transform: none; }
+.reveal-d1 { transition-delay: 0.1s; }
+.reveal-d2 { transition-delay: 0.22s; }
+.reveal-d3 { transition-delay: 0.34s; }
+.reveal-d4 { transition-delay: 0.46s; }
+.reveal-d5 { transition-delay: 0.58s; }
+.reveal-d6 { transition-delay: 0.70s; }
+
+/* Logo stamp on each slide */
+.logo-stamp {
+  position: absolute; top: 16px; right: 20px; z-index: 10;
+  display: flex; align-items: center; gap: 7px;
+  background: rgba(255,255,255,0.90);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 6px 10px;
+  box-shadow: 0 2px 10px rgba(27,58,107,0.10);
+}
+.logo-stamp svg { width: 32px; height: 32px; }
+.logo-stamp-text { font-family: 'Sora', sans-serif; line-height: 1.1; }
+.logo-stamp-text .ls1 { font-size: 8.5px; font-weight: 700; color: var(--navy); letter-spacing: 0.04em; }
+.logo-stamp-text .ls2 { font-size: 8px; color: var(--text-light); }
+
+/* ── SLIDE-SPECIFIC STYLES ── */
+
+/* Cover */
+.cover-content {
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center; height: 100%;
+  gap: clamp(10px,2vh,20px);
+}
+.cover-badge {
+  background: linear-gradient(135deg, var(--green), #00873C);
+  color: #fff; padding: 6px 18px; border-radius: 20px;
+  font-size: clamp(11px,1.2vw,13px); font-weight: 600; letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.cover-title {
+  font-family: 'Sora', sans-serif;
+  font-size: clamp(24px,4vw,52px);
+  font-weight: 800; color: var(--navy); line-height: 1.15;
+}
+.cover-title span { color: var(--green); }
+.cover-sub {
+  font-size: clamp(13px,1.5vw,18px);
+  color: var(--text-light); max-width: 600px;
+}
+.cover-meta {
+  display: flex; gap: 20px; flex-wrap: wrap; justify-content: center;
+  margin-top: 10px;
+}
+.cover-meta-item {
+  background: rgba(255,255,255,0.85);
+  border: 1px solid var(--border); border-radius: 10px;
+  padding: 10px 18px; text-align: center;
+}
+.cover-meta-item .val { font-family: 'Sora',sans-serif; font-size: clamp(18px,2vw,28px); font-weight: 800; color: var(--navy); }
+.cover-meta-item .lbl { font-size: 11px; color: var(--text-light); margin-top: 2px; }
+.cover-logo-big { display: flex; align-items: center; gap: 12px; margin-bottom: 4px; }
+.cover-logo-big svg { width: 60px; height: 60px; }
+.cover-logo-big-text .t1 { font-family:'Sora',sans-serif; font-size: 14px; font-weight:800; color: var(--navy); }
+.cover-logo-big-text .t2 { font-size: 11px; color: var(--text-light); }
+
+/* Slide header */
+.slide-header {
+  display: flex; align-items: flex-start; gap: 14px;
+  margin-bottom: clamp(10px,2vh,20px);
+  padding-bottom: 12px; border-bottom: 2px solid var(--border);
+}
+.slide-num {
+  background: var(--navy); color: #fff;
+  font-family:'Sora',sans-serif; font-weight:800;
+  font-size: clamp(14px,1.6vw,20px);
+  min-width: 42px; height: 42px; border-radius: 12px;
+  display:flex; align-items:center; justify-content:center;
+  flex-shrink:0;
+}
+.slide-title {
+  font-family:'Sora',sans-serif; font-size: clamp(16px,2.2vw,26px);
+  font-weight:800; color: var(--navy); line-height:1.2;
+}
+.slide-sub { font-size: clamp(11px,1.1vw,13px); color: var(--text-light); margin-top:3px; }
+
+/* Cards */
+.cards { display: flex; flex-wrap: wrap; gap: clamp(8px,1.2vw,16px); flex: 1; align-content: flex-start; }
+.card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 14px; padding: clamp(12px,1.5vw,18px);
+  box-shadow: var(--shadow); flex: 1; min-width: 200px;
+}
+.card-icon { font-size: clamp(20px,2.5vw,30px); margin-bottom: 6px; }
+.card-title { font-family:'Sora',sans-serif; font-size: clamp(12px,1.3vw,15px); font-weight:700; color: var(--navy); margin-bottom: 6px; }
+.card-body { font-size: clamp(11px,1.1vw,13px); color: #3A5A8A; line-height: 1.6; }
+.card.green-accent { border-left: 4px solid var(--green); }
+.card.blue-accent { border-left: 4px solid var(--blue); }
+.card.navy-accent { border-left: 4px solid var(--navy); }
+
+/* Table */
+.data-table { width:100%; border-collapse:collapse; font-size: clamp(10px,1.1vw,13px); }
+.data-table th {
+  background: var(--navy); color: #fff;
+  padding: 8px 10px; text-align: left;
+  font-family:'Sora',sans-serif; font-size: clamp(10px,1vw,12px);
+}
+.data-table th:first-child { border-radius: 8px 0 0 0; }
+.data-table th:last-child { border-radius: 0 8px 0 0; }
+.data-table td { padding: 7px 10px; border-bottom: 1px solid var(--border); color: var(--text); }
+.data-table tr:nth-child(even) td { background: var(--bg1); }
+.data-table tr:hover td { background: #D6EAF8; }
+.data-table td .tag {
+  background: var(--green); color:#fff; font-size: 10px;
+  padding: 2px 7px; border-radius: 10px; font-weight:600;
+}
+.data-table td .tag-blue { background: var(--blue); }
+
+/* Flow diagram */
+.flow { display:flex; align-items:center; flex-wrap:wrap; gap:4px; font-size: clamp(10px,1.1vw,13px); }
+.flow-step {
+  background: var(--white); border: 1.5px solid var(--blue);
+  color: var(--navy); padding: 6px 12px; border-radius: 8px;
+  font-weight:600; white-space:nowrap;
+}
+.flow-step.green { border-color: var(--green); background: var(--light-green); }
+.flow-step.navy { border-color: var(--navy); background: #EAF0F8; }
+.flow-arr { color: var(--blue); font-size: 16px; font-weight:700; }
+
+/* Info box */
+.info-box {
+  background: linear-gradient(135deg, var(--light-green), #D5F5E3);
+  border: 1px solid var(--green); border-radius: 12px;
+  padding: 12px 16px; margin-bottom: 10px;
+}
+.info-box.blue-box { background: linear-gradient(135deg,#EBF5FB,#D6EAF8); border-color: var(--blue); }
+.info-box.navy-box { background: linear-gradient(135deg,#EAF0F8,#DCE8F5); border-color: var(--navy); }
+.info-box-title { font-family:'Sora',sans-serif; font-size:12px; font-weight:700; color: var(--green); margin-bottom:5px; text-transform:uppercase; letter-spacing:0.05em; }
+.info-box.blue-box .info-box-title { color: var(--blue); }
+.info-box.navy-box .info-box-title { color: var(--navy); }
+.info-box-body { font-size: clamp(11px,1.1vw,13px); color: var(--text); line-height:1.65; }
+
+/* Stats row */
+.stats { display:flex; gap:12px; flex-wrap:wrap; margin-bottom: 12px; }
+.stat {
+  background: var(--white); border:1px solid var(--border);
+  border-radius: 12px; padding: 10px 16px; text-align:center;
+  box-shadow: var(--shadow); flex:1; min-width:100px;
+}
+.stat .num { font-family:'Sora',sans-serif; font-size: clamp(20px,2.2vw,30px); font-weight:800; color: var(--navy); }
+.stat .unit { font-size:11px; color: var(--text-light); }
+.stat .lbl { font-size: clamp(10px,1vw,12px); color: var(--text-light); margin-top:3px; }
+.stat.green-stat .num { color: var(--green); }
+.stat.blue-stat .num { color: var(--blue); }
+
+/* List */
+.info-list { list-style:none; display:flex; flex-direction:column; gap:7px; }
+.info-list li {
+  display:flex; align-items:flex-start; gap:8px;
+  font-size: clamp(11px,1.1vw,13px); color: var(--text); line-height:1.55;
+}
+.info-list li::before {
+  content:''; width:8px; height:8px; border-radius:50%;
+  background: var(--green); flex-shrink:0; margin-top:4px;
+}
+.info-list.blue-list li::before { background: var(--blue); }
+.info-list.navy-list li::before { background: var(--navy); }
+
+/* Two-column layout */
+.two-col { display:grid; grid-template-columns:1fr 1fr; gap:14px; flex:1; }
+.two-col.ratio-6-4 { grid-template-columns:3fr 2fr; }
+.two-col.ratio-4-6 { grid-template-columns:2fr 3fr; }
+
+/* Section label */
+.section-label {
+  display:inline-flex; align-items:center; gap:6px;
+  background: var(--navy); color:#fff;
+  font-family:'Sora',sans-serif; font-size:11px; font-weight:700;
+  padding: 4px 12px; border-radius: 20px; margin-bottom:8px;
+  text-transform:uppercase; letter-spacing:0.06em;
+}
+.section-label.green { background: var(--green); }
+.section-label.blue { background: var(--blue); }
+
+/* Highlight number */
+.hl { color: var(--green); font-weight:700; }
+.hl-blue { color: var(--blue); font-weight:700; }
+.hl-navy { color: var(--navy); font-weight:700; }
+
+/* Component box */
+.comp-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:10px; }
+.comp-item {
+  background: var(--white); border:1px solid var(--border);
+  border-radius:10px; padding:10px 12px; display:flex; gap:8px; align-items:flex-start;
+}
+.comp-item .ci-num {
+  width:22px; height:22px; border-radius:50%;
+  background: var(--navy); color:#fff; font-size:10px; font-weight:700;
+  display:flex; align-items:center; justify-content:center; flex-shrink:0;
+}
+.comp-item .ci-text { font-size:11px; color: var(--text); line-height:1.4; }
+.comp-item .ci-text strong { display:block; font-weight:600; color: var(--navy); }
+
+/* Footer bar */
+.slide-footer {
+  margin-top: auto; padding-top:10px;
+  border-top: 1px solid var(--border);
+  display:flex; align-items:center; justify-content:space-between;
+  font-size:11px; color: var(--text-light);
+}
+.progress-bar { height:3px; background: linear-gradient(90deg, var(--green), var(--blue)); border-radius:2px; width:var(--prog,0%); transition: width 0.4s; }
+
+/* Tag pills */
+.tag-pill {
+  display:inline-block; background: var(--light-green);
+  color: var(--green); border:1px solid var(--green);
+  font-size:11px; font-weight:600; padding:3px 10px; border-radius:20px;
+  margin: 2px;
+}
+.tag-pill.blue { background:#EBF5FB; color: var(--blue); border-color: var(--blue); }
+.tag-pill.navy { background:#EAF0F8; color: var(--navy); border-color: var(--navy); }
+.tag-pill.red { background:#FEF0F0; color:#C0392B; border-color:#C0392B; }
+
+/* Warning box */
+.warn-box {
+  background: linear-gradient(135deg,#FEF9E7,#FDEBD0);
+  border-left:4px solid #E67E22; border-radius:10px;
+  padding:10px 14px; font-size: clamp(11px,1.1vw,13px); color:#7D6608; line-height:1.6;
+}
+.warn-box strong { color:#E67E22; display:block; margin-bottom:3px; }
+.danger-box {
+  background: linear-gradient(135deg,#FDEDEC,#FDECEA);
+  border-left:4px solid #E74C3C; border-radius:10px;
+  padding:10px 14px; font-size: clamp(11px,1.1vw,13px); color:#922B21; line-height:1.6;
+}
+.danger-box strong { color:#E74C3C; display:block; margin-bottom:3px; }
+
+@media (max-width:768px) {
+  :root { --sidebar-w: 0px; }
+  #sidebar { display:none; }
+  .two-col, .two-col.ratio-6-4, .two-col.ratio-4-6 { grid-template-columns:1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════ SIDEBAR ══════════════ -->
+<nav id="sidebar">
+  <div id="sidebar-logo">
+    <svg viewBox="0 0 130 75" xmlns="http://www.w3.org/2000/svg">
+      <rect width="130" height="75" fill="white"/>
+      <path d="M32 54 Q38 18 50 12 Q44 28 52 38 Q58 14 70 8 Q64 30 72 42 Q76 20 84 16 Q80 36 74 54 Q62 60 50 60 Q38 60 32 54Z" fill="#00B050"/>
+      <path d="M50 60 Q38 60 32 54 Q38 44 50 44 Q62 44 68 54 Q62 60 50 60Z" fill="#00873C" opacity="0.6"/>
+      <text x="20" y="70" font-family="Arial,sans-serif" font-size="10" font-weight="900" fill="#1B3A6B" letter-spacing="1.5">PETROVIETNAM</text>
+      <text x="48" y="70" dx="-3" dy="-32" font-family="Arial,sans-serif" font-size="13" font-weight="900" fill="#1B3A6B" letter-spacing="2">PVPGB</text>
+    </svg>
+    <div id="sidebar-logo-text">
+      <div class="s1">PETROVIETNAM PVPGB</div>
+      <div class="s2">Chi nhánh Phát điện Dầu khí</div>
+    </div>
+  </div>
+  <div id="sidebar-title">Nội dung đào tạo</div>
+  <div id="sidebar-nav" id="nav-list"></div>
+</nav>
+
+<!-- ══════════════ MAIN CONTENT ══════════════ -->
+<main id="main">
+
+<!-- ───── SLIDE 1: COVER ───── -->
+<section class="slide" id="s1" data-title="Trang Bìa">
+  <div class="kb-layer"></div>
+  <div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div>
+  <div class="slide-overlay"></div>
+  <div class="logo-stamp">
+    <svg viewBox="0 0 130 75" xmlns="http://www.w3.org/2000/svg"><rect width="130" height="75" fill="white"/><path d="M32 54 Q38 18 50 12 Q44 28 52 38 Q58 14 70 8 Q64 30 72 42 Q76 20 84 16 Q80 36 74 54 Q62 60 50 60 Q38 60 32 54Z" fill="#00B050"/><path d="M50 60 Q38 60 32 54 Q38 44 50 44 Q62 44 68 54 Q62 60 50 60Z" fill="#00873C" opacity="0.6"/><text x="20" y="70" font-family="Arial,sans-serif" font-size="10" font-weight="900" fill="#1B3A6B" letter-spacing="1.5">PETROVIETNAM</text><text x="48" y="70" dx="-3" dy="-32" font-family="Arial,sans-serif" font-size="13" font-weight="900" fill="#1B3A6B" letter-spacing="2">PVPGB</text></svg>
+    <div class="logo-stamp-text"><div class="ls1">PVPGB</div><div class="ls2">NM Sông Hậu 1</div></div>
+  </div>
+  <div class="slide-content">
+    <div class="cover-content">
+      <div class="cover-logo-big reveal reveal-d1">
+        <svg viewBox="0 0 130 75" xmlns="http://www.w3.org/2000/svg"><rect width="130" height="75" fill="white" rx="8"/><path d="M32 54 Q38 18 50 12 Q44 28 52 38 Q58 14 70 8 Q64 30 72 42 Q76 20 84 16 Q80 36 74 54 Q62 60 50 60 Q38 60 32 54Z" fill="#00B050"/><path d="M50 60 Q38 60 32 54 Q38 44 50 44 Q62 44 68 54 Q62 60 50 60Z" fill="#00873C" opacity="0.6"/><text x="20" y="70" font-family="Arial,sans-serif" font-size="10" font-weight="900" fill="#1B3A6B" letter-spacing="1.5">PETROVIETNAM</text><text x="48" y="70" dx="-3" dy="-32" font-family="Arial,sans-serif" font-size="13" font-weight="900" fill="#1B3A6B" letter-spacing="2">PVPGB</text></svg>
+        <div class="cover-logo-big-text">
+          <div class="t1">Chi nhánh Phát điện Dầu khí PVPGB</div>
+          <div class="t2">Nhà máy Nhiệt Điện Sông Hậu 1</div>
+        </div>
+      </div>
+      <div class="cover-badge reveal reveal-d2">Tài liệu đào tạo VHV</div>
+      <div class="cover-title reveal reveal-d3">Hệ Thống <span>Băng Tải Than</span><br>& Thiết Bị Phụ Trợ</div>
+      <div class="cover-sub reveal reveal-d4">Chương trình đào tạo vận hành viên (VHV) hệ thống nhiên liệu băng tải than — NMND Sông Hậu 1</div>
+      <div class="cover-meta reveal reveal-d5">
+        <div class="cover-meta-item"><div class="val">30</div><div class="lbl">Slide</div></div>
+        <div class="cover-meta-item"><div class="val">14</div><div class="lbl">Băng tải</div></div>
+        <div class="cover-meta-item"><div class="val">10</div><div class="lbl">Tuyến chính</div></div>
+        <div class="cover-meta-item"><div class="val">850</div><div class="lbl">t/h / tuyến cấp</div></div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>NM Nhiệt Điện Sông Hậu 1 · PVPGB</span><div class="progress-bar" style="--prog:3.3%; width:80px;"></div><span>01 / 30</span></div>
+  </div>
+</section>
+
+<!-- ───── SLIDE 2: MỤC TIÊU ───── -->
+<section class="slide" id="s2" data-title="Mục Tiêu Đào Tạo">
+  <div class="kb-layer" style="background:linear-gradient(135deg,#F0F9FF,#E8F5E9,#EBF5FB);"></div>
+  <div class="orb orb-1"></div><div class="orb orb-2"></div>
+  <div class="slide-overlay"></div>
+  <div class="logo-stamp"><svg viewBox="0 0 130 75" xmlns="http://www.w3.org/2000/svg"><rect width="130" height="75" fill="white"/><path d="M32 54 Q38 18 50 12 Q44 28 52 38 Q58 14 70 8 Q64 30 72 42 Q76 20 84 16 Q80 36 74 54 Q62 60 50 60 Q38 60 32 54Z" fill="#00B050"/><path d="M50 60 Q38 60 32 54 Q38 44 50 44 Q62 44 68 54 Q62 60 50 60Z" fill="#00873C" opacity="0.6"/><text x="20" y="70" font-family="Arial,sans-serif" font-size="10" font-weight="900" fill="#1B3A6B" letter-spacing="1.5">PETROVIETNAM</text><text x="48" y="70" dx="-3" dy="-32" font-family="Arial,sans-serif" font-size="13" font-weight="900" fill="#1B3A6B" letter-spacing="2">PVPGB</text></svg><div class="logo-stamp-text"><div class="ls1">PVPGB</div><div class="ls2">NM Sông Hậu 1</div></div></div>
+  <div class="slide-content">
+    <div class="slide-header reveal reveal-d1">
+      <div class="slide-num">02</div>
+      <div><div class="slide-title">Mục Tiêu & Đối Tượng Đào Tạo</div><div class="slide-sub">Chương trình thi chức danh VHV Băng tải than</div></div>
+    </div>
+    <div class="two-col reveal reveal-d2">
+      <div>
+        <div class="section-label green">🎯 Mục tiêu</div>
+        <div class="card green-accent" style="margin-bottom:10px;">
+          <div class="card-title">Kiến thức cần đạt</div>
+          <ul class="info-list">
+            <li>Hiểu rõ cấu tạo, thông số kỹ thuật của <strong>14 băng tải than</strong> và thiết bị phụ trợ</li>
+            <li>Nắm vững <strong>10 tuyến vận chuyển chính</strong> (A1-A4, B1-B4, C1-C2)</li>
+            <li>Vận hành an toàn, đúng quy trình các chế độ nhập/cấp than</li>
+            <li>Nhận biết và xử lý các bất thường, sự cố thường gặp</li>
+            <li>Hiểu liên động bảo vệ và các thiết bị phụ trợ trong hệ thống</li>
+          </ul>
+        </div>
+        <div class="info-box blue-box">
+          <div class="info-box-title">📋 Tài liệu tham khảo</div>
+          <div class="info-box-body">Báo cáo tìm hiểu hệ thống băng tải than & các thiết bị phụ trợ — Lê Trí Linh, 08/2020</div>
+        </div>
+      </div>
+      <div>
+        <div class="section-label blue">👥 Đối tượng</div>
+        <div class="cards" style="flex-direction:column;">
+          <div class="card blue-accent">
+            <div class="card-icon">👷</div>
+            <div class="card-title">Vận hành viên (VHV) Băng tải than</div>
+            <div class="card-body">Nhân sự vận hành trực tiếp hệ thống băng tải, tuyến nhập/cấp than tại NMND Sông Hậu 1</div>
+          </div>
+          <div class="card navy-accent">
+            <div class="card-icon">🎓</div>
+            <div class="card-title">Nhân sự chuẩn bị thi chức danh</div>
+            <div class="card-body">Học viên tham gia kỳ thi chức danh VHV theo phân công của Phòng Chuẩn Bị Sản Xuất</div>
+          </div>
+        </div>
+        <div class="stats" style="margin-top:10px;">
+          <div class="stat"><div class="num green-stat" style="color:var(--green);">3</div><div class="lbl">Luồng cấp liệu</div></div>
+          <div class="stat"><div class="num" style="color:var(--blue);">1700</div><div class="unit">t/h</div><div class="lbl">Công suất nhập</div></div>
+          <div class="stat"><div class="num" style="color:var(--navy);">850</div><div class="unit">t/h</div><div class="lbl">Công suất cấp</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer reveal reveal-d5"><span>NM Nhiệt Điện Sông Hậu 1 · PVPGB</span><div class="progress-bar" style="--prog:6.6%; width:80px;"></div><span>02 / 30</span></div>
+  </div>
+</section>
+
+<!-- ───── SLIDE 3: TỔNG QUAN HỆ THỐNG ───── -->
+<section class="slide" id="s3" data-title="Tổng Quan Hệ Thống">
+  <div class="kb-layer" style="background:linear-gradient(135deg,#EBF5FB,#D6EAF8,#F0F9FF);"></div>
+  <div class="orb orb-1"></div><div class="orb orb-2"></div>
+  <div class="slide-overlay"></div>
+  <div class="logo-stamp"><svg viewBox="0 0 130 75" xmlns="http://www.w3.org/2000/svg"><rect width="130" height="75" fill="white"/><path d="M32 54 Q38 18 50 12 Q44 28 52 38 Q58 14 70 8 Q64 30 72 42 Q76 20 84 16 Q80 36 74 54 Q62 60 50 60 Q38 60 32 54Z" fill="#00B050"/><path d="M50 60 Q38 60 32 54 Q38 44 50 44 Q62 44 68 54 Q62 60 50 60Z" fill="#00873C" opacity="0.6"/><text x="20" y="70" font-family="Arial,sans-serif" font-size="10" font-weight="900" fill="#1B3A6B" letter-spacing="1.5">PETROVIETNAM</text><text x="48" y="70" dx="-3" dy="-32" font-family="Arial,sans-serif" font-size="13" font-weight="900" fill="#1B3A6B" letter-spacing="2">PVPGB</text></svg><div class="logo-stamp-text"><div class="ls1">PVPGB</div><div class="ls2">NM Sông Hậu 1</div></div></div>
+  <div class="slide-content">
+    <div class="slide-header reveal reveal-d1">
+      <div class="slide-num">03</div>
+      <div><div class="slide-title">Tổng Quan Hệ Thống Nhiên Liệu Than</div><div class="slide-sub">Chức năng và các thiết bị chính trong hệ thống</div></div>
+    </div>
+    <div class="two-col reveal reveal-d2">
+      <div>
+        <div class="info-box blue-box" style="margin-bottom:10px;">
+          <div class="info-box-title">🏭 Chức năng hệ thống</div>
+          <div class="info-box-body">Bốc dỡ than từ tàu/xà lan → lưu trữ kho than → trộn/nghiền sơ bộ/tách kim loại → vận chuyển đến các bunker than trên gian lò để cấp cho máy nghiền.</div>
+        </div>
+        <div class="section-label green" style="margin-bottom:8px;">⚙️ Thiết bị chính</div>
+        <ul class="info-list" style="font-size:12px;">
+          <li>2 máy bốc dỡ CSU (P0EAA01/02) — 850 t/h/máy</li>
+          <li>Máy đánh phá đống liên hợp (ST/RE P0EAD41/42)</li>
+          <li>14 băng tải than (BC11÷BC82)</li>
+          <li>Máy sàng con lăn (P0EBD71/72)</li>
+          <li>Máy nghiền sơ bộ (P0EAM71/72)</li>
+          <li>Thiết bị tách kim loại từ tính</li>
+          <li>Phát hiện kim loại</li>
+          <li>Cân băng tải (BC21/22, BC71/72)</li>
+          <li>Tripper car (P0EAD81/82)</li>
+          <li>Hệ thống lấy mẫu than</li>
+        </ul>
+      </div>
+      <div>
+        <div class="section-label navy" style="margin-bottom:8px;">📊 Thông số than nhập</div>
+        <table class="data-table" style="margin-bottom:10px;">
+          <tr><th>Mô tả</th><th>Thông số</th></tr>
+          <tr><td>Kích thước hạt max</td><td><span class="tag">75 mm</span></td></tr>
+          <tr><td>Tỉ trọng</td><td>0.8 T/m³</td></tr>
+          <tr><td>Độ ẩm tổng</td><td>19 – 21%</td></tr>
+          <tr><td>Độ ẩm bên trong</td><td>7.98 – 8.82%</td></tr>
+          <tr><td>Góc nghỉ đống than</td><td>38°</td></tr>
+          <tr><td>Tro</td><td>9.66 – 10.67%</td></tr>
+          <tr><td>Chất bốc</td><td>30.4 – 33.6%</td></tr>
+        </table>
+        <div class="info-box" style="font-size:12px;">
+          <div class="info-box-title">🚢 Tàu vận chuyển than</div>
+          <div class="info-box-body">Tải trọng <strong>10.000T</strong> hoặc <strong>5.000T</strong> · Chiều dài 137m · Chiều rộng 19,9m · Mớn nước đầy tải 8,5m</div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer reveal reveal-d5"><span>NM Nhiệt Điện Sông Hậu 1 · PVPGB</span><div class="progress-bar" style="width:80px; --prog:10%;"></div><span>03 / 30</span></div>
+  </div>
+</section>
+
+<!-- ───── SLIDE 4: BẾN THAN & KHO THAN ───── -->
+<section class="slide" id="s4" data-title="Bến Than & Kho Than">
+  <div class="kb-layer" style="background:linear-gradient(135deg,#F0F9FF,#EBF5FB,#E8F5E9);"></div>
+  <div class="orb orb-2"></div><div class="orb orb-3"></div>
+  <div class="slide-overlay"></div>
+  <div class="logo-stamp"><svg viewBox="0 0 130 75" xmlns="http://www.w3.org/2000/svg"><rect width="130" height="75" fill="white"/><path d="M32 54 Q38 18 50 12 Q44 28 52 38 Q58 14 70 8 Q64 30 72 42 Q76 20 84 16 Q80 36 74 54 Q62 60 50 60 Q38 60 32 54Z" fill="#00B050"/><path d="M50 60 Q38 60 32 54 Q38 44 50 44 Q62 44 68 54 Q62 60 50 60Z" fill="#00873C" opacity="0.6"/><text x="20" y="70" font-family="Arial,sans-serif" font-size="10" font-weight="900" fill="#1B3A6B" letter-spacing="1.5">PETROVIETNAM</text><text x="48" y="70" dx="-3" dy="-32" font-family="Arial,sans-serif" font-size="13" font-weight="900" fill="#1B3A6B" letter-spacing="2">PVPGB</text></svg><div class="logo-stamp-text"><div class="ls1">PVPGB</div><div class="ls2">NM Sông Hậu 1</div></div></div>
+  <div class="slide-content">
+    <div class="slide-header reveal reveal-d1">
+      <div class="slide-num">04</div>
+      <div><div class="slide-title">Bến Than & Kho Than</div><div class="slide-sub">Cơ sở hạ tầng tiếp nhận và lưu trữ than</div></div>
+    </div>
+    <div class="two-col reveal reveal-d2">
+      <div>
+        <div class="section-label blue" style="margin-bottom:8px;">⚓ Hệ thống cầu dẫn & bến than</div>
+        <div class="card blue-accent" style="margin-bottom:10px;">
+          <div class="card-title">Bến than</div>
+          <div class="card-body">
+            <ul class="info-list blue-list">
+              <li>2 bến than: Bến than 1 và Bến than 2</li>
+              <li>Tổng chiều dài: <strong class="hl-blue">310m</strong> · Chiều rộng: <strong class="hl-blue">25m</strong></li>
+              <li>Trang bị 2 máy CSU, mỗi CSU công suất <strong class="hl-blue">850 t/h</strong></li>
+              <li>Thiết bị: Rãnh thu nước W500/W800, bích neo, đệm tàu hình trụ, gờ chắn xe, neo bão</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card navy-accent">
+          <div class="card-title">Cầu dẫn chính</div>
+          <div class="card-body">
+            4 phân đoạn cầu chính, mỗi đoạn rộng <strong>25m</strong>: PĐ1 (85m), PĐ2 (85m), PĐ3 (70m), PĐ4 (70m) — Tổng <strong>310m</strong>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="section-label green" style="margin-bottom:8px;">🏔️ Kho than & máy đánh phá đống</div>
+        <div class="stats" style="margin-bottom:10px;">
+          <div class="stat"><div class="num" style="color:var(--navy);">3</div><div class="lbl">Đống than</div></div>
+          <div class="stat"><div class="num" style="color:var(--green);">2</div><div class="lbl">Máy ĐPĐ</div></div>
+        </div>
+        <table class="data-table">
+          <tr><th>Thiết bị</th><th>Đánh đống</th><th>Phá đống</th></tr>
+          <tr><td>ST/RE P0EAD41</td><td>1700 t/h</td><td>850 t/h</td></tr>
+          <tr><td>ST/RE P0EAD42</td><td>1700 t/h</td><td>850 t/h</td></tr>
+        </table>
+        <div class="info-box" style="margin-top:10px;">
+          <div class="info-box-title">📦 Đống than</div>
+          <div class="info-box-body">
+            <strong>Đống 1</strong> (P0UEB01) — ĐFPĐ41 phụ trách<br>
+            <strong>Đống 2</strong> — cả 2 máy ĐPĐ phụ trách<br>
+            <strong>Đống 3</strong> — ĐFPĐ42 phụ trách
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer reveal reveal-d5"><span>NM Nhiệt Điện Sông Hậu 1 · PVPGB</span><div class="progress-bar" style="width:80px; --prog:13.3%;"></div><span>04 / 30</span></div>
+  </div>
+</section>
+
+<!-- ───── SLIDE 5: 14 BĂNG TẢI - TỔNG QUAN ───── -->
+<section class="slide" id="s5" data-title="14 Băng Tải - Tổng Quan">
+  <div class="kb-layer" style="background:linear-gradient(135deg,#E8F5E9,#EBF5FB,#F0F9FF);"></div>
+  <div class="orb orb-1"></div><div class="orb orb-3"></div>
+  <div class="slide-overlay"></div>
+  <div class="logo-stamp"><svg viewBox="0 0 130 75" xmlns="http://www.w3.org/2000/svg"><rect width="130" height="75" fill="white"/><path d="M32 54 Q38 18 50 12 Q44 28 52 38 Q58 14 70 8 Q64 30 72 42 Q76 20 84 16 Q80 36 74 54 Q62 60 50 60 Q38 60 32 54Z" fill="#00B050"/><path d="M50 60 Q38 60 32 54 Q38 44 50 44 Q62 44 68 54 Q62 60 50 60Z" fill="#00873C" opacity="0.6"/><text x="20" y="70" font-family="Arial,sans-serif" font-size="10" font-weight="900" fill="#1B3A6B" letter-spacing="1.5">PETROVIETNAM</text><text x="48" y="70" dx="-3" dy="-32" font-family="Arial,sans-serif" font-size="13" font-weight="900" fill="#1B3A6B" letter-spacing="2">PVPGB</text></svg><div class="logo-stamp-text"><div class="ls1">PVPGB</div><div class="ls2">NM Sông Hậu 1</div></div></div>
+  <div class="slide-content">
+    <div class="slide-header reveal reveal-d1">
+      <div class="slide-num">05</div>
+      <div><div class="slide-title">14 Băng Tải Than — Tổng Quan</div><div class="slide-sub">Phân nhóm theo chức năng và công suất</div></div>
+    </div>
+    <div class="two-col reveal reveal-d2">
+      <div>
+        <div class="section-label green" style="margin-bottom:8px;">🔵 Nhóm nhập than vào kho (1700 t/h)</div>
+        <div class="comp-grid" style="grid-template-columns:repeat(2,1fr); margin-bottom:10px;">
+          <div class="comp-item"><div class="ci-num" style="background:var(--blue);">BC</div><div class="ci-text"><strong>BC11 / BC12</strong>Băng tải đầu bến</div></div>
+          <div class="comp-item"><div class="ci-num" style="background:var(--blue);">BC</div><div class="ci-text"><strong>BC21 / BC22</strong>Băng tải trung chuyển</div></div>
+          <div class="comp-item"><div class="ci-num" style="background:var(--blue);">BC</div><div class="ci-text"><strong>BC31</strong>Băng tải ngang</div></div>
+          <div class="comp-item"><div class="ci-num" style="background:var(--blue);">BC</div><div class="ci-text"><strong>BC41 / BC42</strong>Vào máy ĐPĐ</div></div>
+        </div>
+        <div class="info-box blue-box">
+          <div class="info-box-title">📐 Thông số nhóm nhập</div>
+          <div class="info-box-body">Rộng <strong>1400mm</strong> · Tốc độ <strong>3.2 m/s</strong> · Công suất <strong>1700 t/h</strong></div>
+        </div>
+      </div>
+      <div>
+        <div class="section-label navy" style="margin-bottom:8px;">🟢 Nhóm cấp than lên Bunker (850 t/h)</div>
+        <div class="comp-grid" style="grid-template-columns:repeat(2,1fr); margin-bottom:10px;">
+          <div class="comp-item"><div class="ci-num" style="background:var(--green);">BC</div><div class="ci-text"><strong>BC51</strong>Nhánh 2 kho→TT6</div></div>
+          <div class="comp-item"><div class="ci-num" style="background:var(--green);">BC</div><div class="ci-text"><strong>BC61 / BC62</strong>Lên tháp TT6</div></div>
+          <div class="comp-item"><div class="ci-num" style="background:var(--green);">BC</div><div class="ci-text"><strong>BC71 / BC72</strong>Sau máy nghiền</div></div>
+          <div class="comp-item"><div class="ci-num" style="background:var(--green);">BC</div><div class="ci-text"><strong>BC81 / BC82</strong>Cấp vào bunker</div></div>
+        </div>
+        <div class="info-box">
+          <div class="info-box-title">📐 Thông số nhóm cấp</div>
+          <div class="info-box-body">Rộng <strong>1000mm</strong> · Tốc độ <strong>3.1 m/s</strong> · Công suất <strong>850 t/h</strong></div>
+        </div>
+      </div>
+    </div>
+    <div class="stats reveal reveal-d4">
+      <div class="stat"><div class="num" style="color:var(--blue);">7</div><div class="lbl">BC nhập kho</div></div>
+      <div class="stat"><div class="num" style="color:var(--green);">7</div><div class="lbl">BC cấp bunker</div></div>
+      <div class="stat"><div class="num" style="color:var(--navy);">14</div><div class="lbl">Tổng băng tải</div></div>
+      <div class="stat"><div class="num" style="color:var(--blue);">1400</div><div class="unit">mm</div><div class="lbl">Rộng nhóm nhập</div></div>
+      <div class="stat"><div class="num" style="color:var(--green);">1000</div><div class="unit">mm</div><div class="lbl">Rộng nhóm cấp</div></div>
+    </div>
+    <div class="slide-footer reveal reveal-d5"><span>NM Nhiệt Điện Sông Hậu 1 · PVPGB</span><div class="progress-bar" style="width:80px; --prog:16.7%;"></div><span>05 / 30</span></div>
+  </div>
+</section>
+
+<!-- ───── SLIDE 6: THÔNG SỐ KỸ THUẬT BĂNG TẢI ───── -->
+<section class="slide" id="s6" data-title="Thông Số Kỹ Thuật Băng Tải">
+  <div class="kb-layer" style="background:linear-gradient(135deg,#EBF5FB,#F0F9FF,#E8F5E9);"></div>
+  <div class="orb orb-2"></div><div class="orb orb-3"></div>
+  <div class="slide-overlay"></div>
+  <div class="logo-stamp"><svg viewBox="0 0 130 75" xmlns="http://www.w3.org/2000/svg"><rect width="130" height="75" fill="white"/><path d="M32 54 Q38 18 50 12 Q44 28 52 38 Q58 14 70 8 Q64 30 72 42 Q76 20 84 16 Q80 36 74 54 Q62 60 50 60 Q38 60 32 54Z" fill="#00B050"/><path d="M50 60 Q38 60 32 54 Q38 44 50 44 Q62 44 68 54 Q62 60 50 60Z" fill="#00873C" opacity="0.6"/><text x="20" y="70" font-family="Arial,sans-serif" font-size="10" font-weight="900" fill="#1B3A6B" letter-spacing="1.5">PETROVIETNAM</text><text x="48" y="70" dx="-3" dy="-32" font-family="Arial,sans-serif" font-size="13" font-weight="900" fill="#1B3A6B" letter-spacing="2">PVPGB</text></svg><div class="logo-stamp-text"><div class="ls1">PVPGB</div><div class="ls2">NM Sông Hậu 1</div></div></div>
+  <div class="slide-content">
+    <div class="slide-header reveal reveal-d1">
+      <div class="slide-num">06</div>
+      <div><div class="slide-title">Thông Số Kỹ Thuật Các Băng Tải</div><div class="slide-sub">Bảng thông số chi tiết 14 băng tải than</div></div>
+    </div>
+    <div class="reveal reveal-d2" style="flex:1; overflow:auto;">
+      <table class="data-table" style="width:100%;">
+        <thead>
+          <tr>
+            <th>Thông số</th>
+            <th>BC11/12</th><th>BC21/22</th><th>BC31</th><th>BC41/42</th>
+            <th>BC51</th><th>BC61/62</th><th>BC71/72</th><th>BC81/82</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Công suất (T/h)</strong></td>
+            <td><span class="tag tag-blue">1700</span></td><td><span class="tag tag-blue">1700</span></td>
+            <td><span class="tag tag-blue">1700</span></td><td><span class="tag tag-blue">1700</span></td>
+            <td><span class="tag">850</span></td><td><span class="tag">850</span></td>
+            <td><span class="tag">850</span></td><td><span class="tag">850</span></td>
+          </tr>
+          <tr>
+            <td><strong>Chiều rộng (mm)</strong></td>
+            <td>1400</td><td>1400</td><td>1400</td><td>1400</td>
+            <td>1000</td><td>1000</td><td>1000</td><td>1000</td>
+          </tr>
+          <tr>
+            <td><strong>Chiều dài (m)</strong></td>
+            <td>291</td><td>137</td><td>83</td><td>448/452</td>
+            <td>81</td><td>94</td><td>247</td><td>189</td>
+          </tr>
+          <tr>
+            <td><strong>Tốc độ (m/s)</strong></td>
+            <td>3.2</td><td>3.2</td><td>3.2</td><td>3.2</td>
+            <td>3.1</td><td>3.1</td><td>3.1</td><td>3.1</td>
+          </tr>
+          <tr>
+            <td><strong>Động cơ (kW)</strong></td>
+            <td>132</td><td>132</td><td>30</td><td>200</td>
+            <td>37</td><td>110</td><td>200</td><td>75</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="info-box blue-box reveal reveal-d3" style="margin-top:10px;">
+      <div class="info-box-title">📌 Dây băng tải</div>
+      <div class="info-box-body">
+        BC11/12, BC21/22, BC31, BC41/42: <strong>1400 ST 500 (6+4)</strong> &nbsp;|&nbsp;
+        BC51, BC81/82: <strong>1000 EP 400/3 (6+4)</strong> &nbsp;|&nbsp;
+        BC61/62: <strong>1000 EP 630/3 (6+4)</strong> &nbsp;|&nbsp;
+        BC71/72: <strong>1000 ST 630 (6+4)</strong>
+      </div>
+    </div>
+    <div class="slide-footer reveal reveal-d5"><span>NM Nhiệt Điện Sông Hậu 1 · PVPGB</span><div class="progress-bar" style="width:80px; --prog:20%;"></div><span>06 / 30</span></div>
+  </div>
+</section>
+
+<!-- ───── SLIDE 7: BA LUỒNG CẤP LIỆU ───── -->
+<section class="slide" id="s7" data-title="Ba Luồng Cấp Liệu">
+  <div class="kb-layer" style="background:linear-gradient(135deg,#F0F9FF,#E8F5E9,#EBF5FB);"></div>
+  <div class="orb orb-1"></div><div class="orb orb-2"></div>
+  <div class="slide-overlay"></div>
+  <div class="logo-stamp"><svg viewBox="0 0 130 75" xmlns="http://www.w3.org/2000/svg"><rect width="130" height="75" fill="white"/><path d="M32 54 Q38 18 50 12 Q44 28 52 38 Q58 14 70 8 Q64 30 72 42 Q76 20 84 16 Q80 36 74 54 Q62 60 50 60 Q38 60 32 54Z" fill="#00B050"/><path d="M50 60 Q38 60 32 54 Q38 44 50 44 Q62 44 68 54 Q62 60 50 60Z" fill="#00873C" opacity="0.6"/><text x="20" y="70" font-family="Arial,sans-serif" font-size="10" font-weight="900" fill="#1B3A6B" letter-spacing="1.5">PETROVIETNAM</text><text x="48" y="70" dx="-3" dy="-32" font-family="Arial,sans-serif" font-size="13" font-weight="900" fill="#1B3A6B" letter-spacing="2">PVPGB</text></svg><div class="logo-stamp-text"><div class="ls1">PVPGB</div><div class="ls2">NM Sông Hậu 1</div></div></div>
+  <div class="slide-content">
+    <div class="slide-header reveal reveal-d1">
+      <div class="slide-num">07</div>
+      <div><div class="slide-title">Ba Luồng Cấp Liệu Chính</div><div class="slide-sub">10 tuyến băng tải cố định và các chế độ vận hành</div></div>
+    </div>
+    <div class="cards reveal reveal-d2">
+      <div class="card blue-accent">
+        <div class="card-icon">⬇️</div>
+        <div class="card-title">Luồng 1 — Đánh Đống Kho Than</div>
+        <div class="card-body">
+          <div class="tag-pill blue">Max 1700 t/h</div>
+          <div style="margin-top:8px;">Từ tàu bến than → CSU → BC11/12 → BC21/22 → BC31 → BC41/42 → Máy đánh đống → Kho than</div>
+          <div style="margin-top:6px; font-weight:600; color:var(--blue);">4 tuyến A1 · A2 · A3 · A4</div>
+        </div>
+      </div>
+      <div class="card green-accent">
+        <div class="card-icon">⬆️</div>
+        <div class="card-title">Luồng 2 — Phá Đống Cấp Bunker</div>
+        <div class="card-body">
+          <div class="tag-pill">Max 850 t/h</div>
+          <div style="margin-top:8px;">Kho than → Máy phá đống → BC41/42 → BC51/BC61/62 → Sàng → Nghiền → BC71/72 → BC81/82 → Tripper → Bunker</div>
+          <div style="margin-top:6px; font-weight:600; color:var(--green);">4 tuyến B1 · B2 · B3 · B4</div>
+        </div>
+      </div>
+      <div class="card navy-accent">
+        <div class="card-icon">↪️</div>
+        <div class="card-title">Luồng 3 — Bypass Trực Tiếp</div>
+        <div class="card-body">
+          <div class="tag-pill navy">Max 850 t/h</div>
+          <div style="margin-top:8px;">Tàu → CSU → BC11/12 → ... → Sàng → Nghiền → BC71/72 → BC81/82 → Bunker <em>(không qua kho)</em></div>
+          <div style="margin-top:6px; font-weight:600; color:var(--navy);">2 tuyến C1 · C2 — <span class="tag-pill red">Chỉ dùng khi sự cố</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="info-box navy-box reveal reveal-d4" style="margin-top:10px;">
+      <div class="info-box-title">⚙️ Chế độ vận hành</div>
+      <div class="info-box-body">Bình thường: vận hành <strong>đánh đống + phá đống</strong>. Bypass chỉ sử dụng khi sự cố. Tất cả tuyến có thể vận hành <strong>tự động</strong> và <strong>manual</strong>. Có 10 tuyến cố định để cân bằng thời gian vận hành thiết bị.</div>
+    </div>
+    <div class="slide-footer reveal reveal-d5"><span>NM Nhiệt Điện Sông Hậu 1 · PVPGB</span><div class="progress-bar" style="width:80px; --prog:23.3%;"></div><span>07 / 30</span></div>
+  </div>
+</section>
+
+<!-- ───── SLIDE 8: TUYẾN A1 & A2 ───── -->
+<section class="slide" id="s8" data-title="Tuyến Nhập Than A1 & A2">
+  <div class="kb-layer" style="background:linear-gradient(135deg,#EBF5FB,#D6EAF8,#EBF5FB);"></div>
+  <div class="orb orb-1"></div><div class="orb orb-3"></div>
+  <div class="slide-overlay"></div>
+  <div class="logo-stamp"><svg viewBox="0 0 130 75" xmlns="http://www.w3.org/2000/svg"><rect width="130" height="75" fill="white"/><path d="M32 54 Q38 18 50 12 Q44 28 52 38 Q58 14 70 8 Q64 30 72 42 Q76 20 84 16 Q80 36 74 54 Q62 60 50 60 Q38 60 32 54Z" fill="#00B050"/><path d="M50 60 Q38 60 32 54 Q38 44 50 44 Q62 44 68 54 Q62 60 50 60Z" fill="#00873C" opacity="0.6"/><text x="20" y="70" font-family="Arial,sans-serif" font-size="10" font-weight="900" fill="#1B3A6B" letter-spacing="1.5">PETROVIETNAM</text><text x="48" y="70" dx="-3" dy="-32" font-family="Arial,sans-serif" font-size="13" font-weight="900" fill="#1B3A6B" letter-spacing="2">PVPGB</text></svg><div class="logo-stamp-text"><div class="ls1">PVPGB</div><div class="ls2">NM Sông Hậu 1</div></div></div>
+  <div class="slide-content">
+    <div class="slide-header reveal reveal-d1">
+      <div class="slide-num">08</div>
+      <div><div class="slide-title">Tuyến Nhập Than Đánh Đống: A1 & A2</div><div class="slide-sub">Nhập than từ bến vào Đống 1 và Đống 2</div></div>
+    </div>
+    <div class="two-col reveal reveal-d2">
+      <div>
+        <div class="section-label blue" style="margin-bottom:10px;">Tuyến A1 — Đánh đống vào Đống 1</div>
+        <div class="info-box blue-box" style="margin-bottom:10px;">
+          <div class="info-box-title">📍 Đích đến: Đống 1 (P0UEB01)</div>
+          <div class="info-box-body">Sử dụng máy đánh phá đống <strong>P0EAD41</strong></div>
+        </div>
+        <div class="flow" style="flex-direction:column; align-items:flex-start; gap:4px;">
+          <div class="flow-step navy">🚢 Tàu than</div>
+          <div class="flow-arr">↓</div>
+          <div class="flow-step">CSU P0EAA01/02</div>
+          <div class="flow-arr">↓</div>
+          <div class="flow-step">BC11 (P0EAC11)</div>
+          <div class="flow-arr">↓</div>
+          <div class="flow-step">BC21 (P0EAC21)</div>
+          <div class="flow-arr">↓</div>
+          <div class="flow-step">BC31 (P0EAC31)</div>
+          <div class="flow-arr">↓</div>
+          <div class="flow-step">BC41 (P0EAC41)</div>
+          <div class="flow-arr">↓</div>
+          <div class="flow-step">Máy ĐPĐ P0EAD41</div>
+          <div class="flow-arr">↓</div>
+          <div class="flow-step green">🏔️ Đống 1 (P0UEB01)</div>
+        </div>
+      </div>
+      <div>
+        <div class="section-label blue" style="margin-bottom:10px;">Tuyến A2 — Đánh đống vào Đống 2</div>
+        <div class="info-box blue-box" style="margin-bottom:10px;">
+          <div class="info-box-title">📍 Đích đến: Đống 2</div>
+          <div class="info-box-body">Sử dụng máy đánh phá đống <strong>P0EAD41</strong> — cùng tuyến A1 đến BC41</div>
+        </div>
+        <div class="flow" style="flex-direction:column; align-items:flex-start; gap:4px;">
+          <div class="flow-step navy">🚢 Tàu than</div>
+          <div class="flow-arr">↓</div>
+          <div class="flow-step">CSU P0EAA01/02</div>
+          <div class="flow-arr">↓</div>
+          <div class="flow-step">BC11 (P0EAC11)</div>
+          <div class="flow-arr">↓</div>
+          <div class="flow-step">BC21 (P0EAC21)</div>
+          <div class="flow-arr">↓</div>
+          <div class="flow-step">BC31 (P0EAC31)</div>
+          <div class="flow-arr">↓</div>
+          <div class="flow-step">BC41 (P0EAC41)</div>
+          <div class="flow-arr">↓</div>
+          <div class="flow-step">Máy ĐPĐ P0EAD41</div>
+          <div class="flow-arr">↓</div>
+          <div class="flow-step green">🏔️ Đống 2</div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer reveal reveal-d5"><span>NM Nhiệt Điện Sông Hậu 1 · PVPGB</span><div class="progress-bar" style="width:80px; --prog:26.7%;"></div><span>08 / 30</span></div>
+  </div>
+</section>
+
+<!-- ───── SLIDE 9: TUYẾN A3 & A4 ───── -->
+<section class="slide" id="s9" data-title="Tuyến Nhập Than A3 & A4">
+  <div class="kb-layer" style="background:linear-gradient(135deg,#EBF5FB,#E8F5E9,#EBF5FB);"></div>
+  <div class="orb orb-2"></div><div class="orb orb-3"></div>
+  <div class="slide-overlay"></div>
+  <div class="logo-stamp"><svg viewBox="0 0 130 75" xmlns="http://www.w3.org/2000/svg"><rect width="130" height="75" fill="white"/><path d="M32 54 Q38 18 50 12 Q44 28 52 38 Q58 14 70 8 Q64 30 72 42 Q76 20 84 16 Q80 36 74 54 Q62 60 50 60 Q38 60 32 54Z" fill="#00B050"/><path d="M50 60 Q38 60 32 54 Q38 44 50 44 Q62 44 68 54 Q62 60 50 60Z" fill="#00873C" opacity="0.6"/><text x="20" y="70" font-family="Arial,sans-serif" font-size="10" font-weight="900" fill="#1B3A6B" letter-spacing="1.5">PETROVIETNAM</text><text x="48" y="70" dx="-3" dy="-32" font-family="Arial,sans-serif" font-size="13" font-weight="900" fill="#1B3A6B" letter-spacing="2">PVPGB</text></svg><div class="logo-stamp-text"><div class="ls1">PVPGB</div><div class="ls2">NM Sông Hậu 1</div></div></div>
+  <div class="slide-content">
+    <div class="slide-header reveal reveal-d1">
+      <div class="slide-num">09</div>
+      <div><div class="slide-title">Tuyến Nhập Than Đánh Đống: A3 & A4</div><div class="slide-sub">Nhánh 2 — qua BC12/22/42 và máy ĐPĐ42</div></div>
+    </div>
+    <div class="two-col reveal reveal-d2">
+      <div>
+        <div class="section-label green" style="margin-bottom:10px;">Tuyến A3 — Đánh đống vào Đống 2</div>
+        <div class="info-box" style="margin-bottom:10px;">
+          <div class="info-box-title">📍 Đích đến: Đống 2</div>
+          <div class="info-box-body">Sử dụng máy đánh phá đống <strong>P0EAD42</strong> — nhánh BC12</div>
+        </div>
+        <div class="flow" style="flex-direction:column; align-items:flex-start; gap:4px;">
+          <div class="flow-step navy">🚢 Tàu than</div><div class="flow-arr">↓</div>
+          <div class="flow-step">CSU P0EAA01/02</div><div class="flow-arr">↓</div>
+          <div class="flow-step">BC12 (P0EAC12)</div><div class="flow-arr">↓</div>
+          <div class="flow-step">BC22 (P0EAC22)</div><div class="flow-arr">↓</div>
+          <div class="flow-step">BC42 (P0EAC42)</div><div class="flow-arr">↓</div>
+          <div class="flow-step">Máy ĐPĐ P0EAD42</div><div class="flow-arr">↓</div>
+          <div class="flow-step green">🏔️ Đống 2</div>
+        </div>
+      </div>
+      <div>
+        <div class="section-label green" style="margin-bottom:10px;">Tuyến A4 — Đánh đống vào Đống 3</div>
+        <div class="info-box" style="margin-bottom:10px;">
+          <div class="info-box-title">📍 Đích đến: Đống 3</div>
+          <div class="info-box-body">Sử dụng máy đánh phá đống <strong>P0EAD42</strong> — cùng đường BC12/22/42</div>
+        </div>
+        <div class="flow" style="flex-direction:column; align-items:flex-start; gap:4px;">
+          <div class="flow-step navy">🚢 Tàu than</div><div class="flow-arr">↓</div>
+          <div class="flow-step">CSU P0EAA01/02</div><div class="flow-arr">↓</div>
+          <div class="flow-step">BC12 (P0EAC12)</div><div class="flow-arr">↓</div>
+          <div class="flow-step">BC22 (P0EAC22)</div><div class="flow-arr">↓</div>
+          <div class="flow-step">BC42 (P0EAC42)</div><div class="flow-arr">↓</div>
+          <div class="flow-step">Máy ĐPĐ P0EAD42</div><div class="flow-arr">↓</div>
+          <div class="flow-step green">🏔️ Đống 3</div>
+        </div>
+      </div>
+    </div>
+    <div class="info-box navy-box reveal reveal-d4" style="margin-top:10px;">
+      <div class="info-box-title">🔄 So sánh 4 tuyến đánh đống</div>
+      <div class="info-box-body">A1/A2 dùng nhánh BC11→21→31→41→ĐPĐ41 | A3/A4 dùng nhánh BC12→22→42→ĐPĐ42. Cả 4 tuyến đều có công suất tối đa <strong>1700 t/h</strong></div>
+    </div>
+    <div class="slide-footer reveal reveal-d5"><span>NM Nhiệt Điện Sông Hậu 1 · PVPGB</span><div class="progress-bar" style="width:80px; --prog:30%;"></div><span>09 / 30</span></div>
+  </div>
+</section>
+
+<!-- ───── SLIDE 10: TUYẾN B1 & B2 ───── -->
+<section class="slide" id="s10" data-title="Tuyến Cấp Bunker B1 & B2">
+  <div class="kb-layer" style="background:linear-gradient(135deg,#E8F5E9,#EBF5FB,#F0F9FF);"></div>
+  <div class="orb orb-1"></div><div class="orb orb-3"></div>
+  <div class="slide-overlay"></div>
+  <div class="logo-stamp"><svg viewBox="0 0 130 75" xmlns="http://www.w3.org/2000/svg"><rect width="130" height="75" fill="white"/><path d="M32 54 Q38 18 50 12 Q44 28 52 38 Q58 14 70 8 Q64 30 72 42 Q76 20 84 16 Q80 36 74 54 Q62 60 50 60 Q38 60 32 54Z" fill="#00B050"/><path d="M50 60 Q38 60 32 54 Q38 44 50 44 Q62 44 68 54 Q62 60 50 60Z" fill="#00873C" opacity="0.6"/><text x="20" y="70" font-family="Arial,sans-serif" font-size="10" font-weight="900" fill="#1B3A6B" letter-spacing="1.5">PETROVIETNAM</text><text x="48" y="70" dx="-3" dy="-32" font-family="Arial,sans-serif" font-size="13" font-weight="900" fill="#1B3A6B" letter-spacing="2">PVPGB</text></svg><div class="logo-stamp-text"><div class="ls1">PVPGB</div><div class="ls2">NM Sông Hậu 1</div></div></div>
+  <div class="slide-content">
+    <div class="slide-header reveal reveal-d1">
+      <div class="slide-num">10</div>
+      <div><div class="slide-title">Tuyến Cấp Than Lên Bunker: B1 & B2</div><div class="slide-sub">Phá đống từ Đống 1/2 — nhánh BC61 → Máy nghiền 71</div></div>
+    </div>
+    <div class="two-col reveal reveal-d2">
+      <div>
+        <div class="section-label green" style="margin-bottom:8px;">Tuyến B1 — Từ Đống 1</div>
+        <div class="flow" style="flex-direction:column; align-items:flex-start; gap:3px; font-size:12px;">
+          <div class="flow-step green">🏔️ Kho than Đống 1</div><div class="flow-arr">↓</div>
+          <div class="flow-step">ĐPĐ P0EAD41</div><div class="flow-arr">↓</div>
+          <div class="flow-step">BC41 (P0EAC41)</div><div class="flow-arr">↓</div>
+          <div class="flow-step">BC61 (P0EAC61)</div><div class="flow-arr">↓</div>
+          <div class="flow-step">Máy sàng P0EBD71</div><div class="flow-arr">↓</div>
+          <div class="flow-step">Máy nghiền P0EAM71</div><div class="flow-arr">↓</div>
+          <div class="flow-step">BC71 (P0EAC71)</div><div class="flow-arr">↓</div>
+          <div class="flow-step">BC81 (P0EAC81)</div><div class="flow-arr">↓</div>
+          <div class="flow-step navy">🏭 Tripper → Bunker</div>
+        </div>
+      </div>
+      <div>
+        <div class="section-label green" style="margin-bottom:8px;">Tuyến B2 — Từ Đống 2</div>
+        <div class="flow" style="flex-direction:column; align-items:flex-start; gap:3px; font-size:12px;">
+          <div class="flow-step green">🏔️ Kho than Đống 2</div><div class="flow-arr">↓</div>
+          <div class="flow-step">ĐPĐ P0EAD41</div><div class="flow-arr">↓</div>
+          <div class="flow-step">BC41 (P0EAC41)</div><div class="flow-arr">↓</div>
+          <div class="flow-step">BC61 (P0EAC61)</div><div class="flow-arr">↓</div>
+          <div class="flow-step">Máy sàng P0EBD71</div><div class="flow-arr">↓</div>
+          <div class="flow-step">Máy nghiền P0EAM71</div><div class="flow-arr">↓</div>
+          <div class="flow-step">BC71 (P0EAC71)</div><div class="flow-arr">↓</div>
+          <div class="flow-step">BC81 (P0EAC81)</div><div class="flow-arr">↓</div>
+          <div class="flow-step navy">🏭 Tripper P0EAD81 → Bunker</div>
+        </div>
+      </div>
+    </div>
+    <div class="info-box blue-box reveal reveal-d4" style="margin-top:8px;">
+      <div class="info-box-title">⚡ Công suất tuyến B1/B2</div>
+      <div class="info-box-body">850 t/h · Sàng: hạt &gt;50mm → máy nghiền. Hạt ≤50mm → thẳng BC71. Sau nghiền: tất cả ≤50mm.</div>
+    </div>
+    <div class="slide-footer reveal reveal-d5"><span>NM Nhiệt Điện Sông Hậu 1 · PVPGB</span><div class="progress-bar" style="width:80px; --prog:33.3%;"></div><span>10 / 30</span></div>
+  </div>
+</section>
+
+<!-- ───── SLIDE 11: TUYẾN B3 & B4 ───── -->
+<section class="slide" id="s11" data-title="Tuyến Cấp Bunker B3 & B4">
+  <div class="kb-layer" style="background:linear-gradient(135deg,#F0F9FF,#E8F5E9,#EBF5FB);"></div>
+  <div class="orb orb-2"></div><div class="orb orb-3"></div>
+  <div class="slide-overlay"></div>
+  <div class="logo-stamp"><svg viewBox="0 0 130 75" xmlns="http://www.w3.org/2000/svg"><rect width="130" height="75" fill="white"/><path d="M32 54 Q38 18 50 12 Q44 28 52 38 Q58 14 70 8 Q64 30 72 42 Q76 20 84 16 Q80 36 74 54 Q62 60 50 60 Q38 60 32 54Z" fill="#00B050"/><path d="M50 60 Q38 60 32 54 Q38 44 50 44 Q62 44 68 54 Q62 60 50 60Z" fill="#00873C" opacity="0.6"/><text x="20" y="70" font-family="Arial,sans-serif" font-size="10" font-weight="900" fill="#1B3A6B" letter-spacing="1.5">PETROVIETNAM</text><text x="48" y="70" dx="-3" dy="-32" font-family="Arial,sans-serif" font-size="13" font-weight="900" fill="#1B3A6B" letter-spacing="2">PVPGB</text></svg><div class="logo-stamp-text"><div class="ls1">PVPGB</div><div class="ls2">NM Sông Hậu 1</div></div></div>
+  <div class="slide-content">
+    <div class="slide-header reveal reveal-d1">
+      <div class="slide-num">11</div>
+      <div><div class="slide-title">Tuyến Cấp Than Lên Bunker: B3 & B4</div><div class="slide-sub">Nhánh BC51/62 → Máy nghiền 72 — Tripper P0EAD82</div></div>
+    </div>
+    <div class="two-col reveal reveal-d2">
+      <div>
+        <div class="section-label green" style="margin-bottom:8px;">Tuyến B3 — Từ Đống 2 (nhánh 2)</div>
+        <div class="flow" style="flex-direction:column; align-items:flex-start; gap:3px; font-size:12px;">
+          <div class="flow-step green">🏔️ Kho than Đống 2</div><div class="flow-arr">↓</div>
+          <div class="flow-step">ĐPĐ P0EAD42</div><div class="flow-arr">↓</div>
+          <div class="flow-step">BC42 (P0EAC42)</div><div class="flow-arr">↓</div>
+          <div class="flow-step">BC51 (P0EAC51)</div><div class="flow-arr">↓</div>
+          <div class="flow-step">BC62 (P0EAC62)</div><div class="flow-arr">↓</div>
+          <div class="flow-step">Máy sàng P0EBD72</div><div class="flow-arr">↓</div>
+          <div class="flow-step">Máy nghiền P0EAM72</div><div class="flow-arr">↓</div>
+          <div class="flow-step">BC72 (P0EAC72)</div><div class="flow-arr">↓</div>
+          <div class="flow-step">BC82 (P0EAC82)</div><div class="flow-arr">↓</div>
+          <div class="flow-step navy">🏭 Tripper P0EAD82 → Bunker</div>
+        </div>
+      </div>
+      <div>
+        <div class="section-label green" style="margin-bottom:8px;">Tuyến B4 — Từ Đống 3</div>
+        <div class="flow" style="flex-direction:column; align-items:flex-start; gap:3px; font-size:12px;">
+          <div class="flow-step green">🏔️ Kho than Đống 3</div><div class="flow-arr">↓</div>
+          <div class="flow-step">ĐPĐ P0EAD42</div><div class="flow-arr">↓</div>
+          <div class="flow-step">BC42 (P0EAC42)</div><div class="flow-arr">↓</div>
+          <div class="flow-step">BC51 (P0EAC51)</div><div class="flow-arr">↓</div>
+          <div class="flow-step">BC62 (P0EAC62)</div><div class="flow-arr">↓</div>
+          <div class="flow-step">Máy sàng P0EBD72</div><div class="flow-arr">↓</div>
+          <div class="flow-step">Máy nghiền P0EAM72</div><div class="flow-arr">↓</div>
+          <div class="flow-step">BC72 (P0EAC72)</div><div class="flow-arr">↓</div>
+          <div class="flow-step">BC82 (P0EAC82)</div><div class="flow-arr">↓</div>
+          <div class="flow-step navy">🏭 Tripper P0EAD82 → Bunker</div>
+        </div>
+      </div>
+    </div>
+    <div class="info-box navy-box reveal reveal-d4" style="margin-top:8px;">
+      <div class="info-box-title">🔄 So sánh nhánh B1/B2 vs B3/B4</div>
+      <div class="info-box-body">B1/B2: ĐPĐ41 → BC41 → BC61 → Sàng 71 → Nghiền 71 → BC71 → BC81 → TC81 &nbsp;|&nbsp; B3/B4: ĐPĐ42 → BC42 → BC51 → BC62 → Sàng 72 → Nghiền 72 → BC72 → BC82 → TC82</div>
+    </div>
+    <div class="slide-footer reveal reveal-d5"><span>NM Nhiệt Điện Sông Hậu 1 · PVPGB</span><div class="progress-bar" style="width:80px; --prog:36.7%;"></div><span>11 / 30</span></div>
+  </div>
+</section>
+
+<!-- ───── SLIDE 12: TUYẾN BYPASS C1 & C2 ───── -->
+<section class="slide" id="s12" data-title="Tuyến Bypass C1 & C2">
+  <div class="kb-layer" style="background:linear-gradient(135deg,#FEF9E7,#EBF5FB,#E8F5E9);"></div>
+  <div class="orb orb-1"></div><div class="orb orb-2"></div>
+  <div class="slide-overlay"></div>
+  <div class="logo-stamp"><svg viewBox="0 0 130 75" xmlns="http://www.w3.org/2000/svg"><rect width="130" height="75" fill="white"/><path d="M32 54 Q38 18 50 12 Q44 28 52 38 Q58 14 70 8 Q64 30 72 42 Q76 20 84 16 Q80 36 74 54 Q62 60 50 60 Q38 60 32 54Z" fill="#00B050"/><path d="M50 60 Q38 60 32 54 Q38 44 50 44 Q62 44 68 54 Q62 60 50 60Z" fill="#00873C" opacity="0.6"/><text x="20" y="70" font-family="Arial,sans-serif" font-size="10" font-weight="900" fill="#1B3A6B" letter-spacing="1.5">PETROVIETNAM</text><text x="48" y="70" dx="-3" dy="-32" font-family="Arial,sans-serif" font-size="13" font-weight="900" fill="#1B3A6B" letter-spacing="2">PVPGB</text></svg><div class="logo-stamp-text"><div class="ls1">PVPGB</div><div class="ls2">NM Sông Hậu 1</div></div></div>
+  <div class="slide-content">
+    <div class="slide-header reveal reveal-d1">
+      <div class="slide-num">12</div>
+      <div><div class="slide-title">Tuyến Bypass Trực Tiếp: C1 & C2</div><div class="slide-sub"><span class="tag-pill red">Chỉ vận hành khi sự cố</span> — Tàu → Bunker không qua kho</div></div>
+    </div>
+    <div class="two-col reveal reveal-d2">
+      <div>
+        <div class="section-label navy" style="margin-bottom:8px; background:#E67E22;">⚠️ Tuyến C1 — Bypass nhánh 1</div>
+        <div class="flow" style="flex-direction:column; align-items:flex-start; gap:3px; font-size:11px;">
+          <div class="flow-step navy">🚢 Tàu</div><div class="flow-arr">↓</div>
+          <div class="flow-step">CSU P0EAA01</div><div class="flow-arr">↓</div>
+          <div class="flow-step">BC11→BC21→BC31→BC41</div><div class="flow-arr">↓</div>
+          <div class="flow-step">ĐPĐ P0EAD41</div><div class="flow-arr">↓</div>
+          <div class="flow-step">BC41→BC61</div><div class="flow-arr">↓</div>
+          <div class="flow-step">Sàng EBD71 → Nghiền EAM71</div><div class="flow-arr">↓</div>
+          <div class="flow-step">BC71→BC81</div><div class="flow-arr">↓</div>
+          <div class="flow-step navy">TC P0EAD81 → Bunker</div>
+        </div>
+      </div>
+      <div>
+        <div class="section-label navy" style="margin-bottom:8px; background:#E67E22;">⚠️ Tuyến C2 — Bypass nhánh 2</div>
+        <div class="flow" style="flex-direction:column; align-items:flex-start; gap:3px; font-size:11px;">
+          <div class="flow-step navy">🚢 Tàu</div><div class="flow-arr">↓</div>
+          <div class="flow-step">CSU P0EAA02</div><div class="flow-arr">↓</div>
+          <div class="flow-step">BC12→BC22→BC42</div><div class="flow-arr">↓</div>
+          <div class="flow-step">ĐPĐ P0EAD42</div><div class="flow-arr">↓</div>
+          <div class="flow-step">BC42→BC51→BC62</div><div class="flow-arr">↓</div>
+          <div class="flow-step">Sàng EBD72 → Nghiền EAM72</div><div class="flow-arr">↓</div>
+          <div class="flow-step">BC72→BC82</div><div class="flow-arr">↓</div>
+          <div class="flow-step navy">TC P0EAD82 → Bunker</div>
+        </div>
+      </div>
+    </div>
+    <div class="warn-box reveal reveal-d4" style="margin-top:8px;">
+      <strong>⚠️ Lưu ý khi vận hành Bypass</strong>
+      Chế độ Bypass chỉ sử dụng khi sự cố không thể vận hành bình thường. Công suất tối đa 850 t/h/tuyến. Phải đảm bảo tất cả thiết bị trên tuyến hoạt động bình thường trước khi khởi động.
+    </div>
+    <div class="slide-footer reveal reveal-d5"><span>NM Nhiệt Điện Sông Hậu 1 · PVPGB</span><div class="progress-bar" style="width:80px; --prog:40%;"></div><span>12 / 30</span></div>
+  </div>
+</section>
+
+<!-- ───── SLIDE 13: CẤU TẠO BĂNG TẢI ───── -->
+<section class="slide" id="s13" data-title="Cấu Tạo Băng Tải">
+  <div class="kb-layer" style="background:linear-gradient(135deg,#EBF5FB,#F0F9FF,#E8F5E9);"></div>
+  <div class="orb orb-1"></div><div class="orb orb-3"></div>
+  <div class="slide-overlay"></div>
+  <div class="logo-stamp"><svg viewBox="0 0 130 75" xmlns="http://www.w3.org/2000/svg"><rect width="130" height="75" fill="white"/><path d="M32 54 Q38 18 50 12 Q44 28 52 38 Q58 14 70 8 Q64 30 72 42 Q76 20 84 16 Q80 36 74 54 Q62 60 50 60 Q38 60 32 54Z" fill="#00B050"/><path d="M50 60 Q38 60 32 54 Q38 44 50 44 Q62 44 68 54 Q62 60 50 60Z" fill="#00873C" opacity="0.6"/><text x="20" y="70" font-family="Arial,sans-serif" font-size="10" font-weight="900" fill="#1B3A6B" letter-spacing="1.5">PETROVIETNAM</text><text x="48" y="70" dx="-3" dy="-32" font-family="Arial,sans-serif" font-size="13" font-weight="900" fill="#1B3A6B" letter-spacing="2">PVPGB</text></svg><div class="logo-stamp-text"><div class="ls1">PVPGB</div><div class="ls2">NM Sông Hậu 1</div></div></div>
+  <div class="slide-content">
+    <div class="slide-header reveal reveal-d1">
+      <div class="slide-num">13</div>
+      <div><div class="slide-title">Cấu Tạo Băng Tải Than</div><div class="slide-sub">23 bộ phận chính của hệ thống băng tải</div></div>
+    </div>
+    <div class="comp-grid reveal reveal-d2" style="grid-template-columns:repeat(auto-fill,minmax(165px,1fr)); flex:1; align-content:flex-start;">
+      <div class="comp-item"><div class="ci-num">1</div><div class="ci-text"><strong>Động cơ dẫn động</strong>Dẫn động chính</div></div>
+      <div class="comp-item"><div class="ci-num">2</div><div class="ci-text"><strong>Khớp nối thuỷ lực</strong>Truyền công suất</div></div>
+      <div class="comp-item"><div class="ci-num">3</div><div class="ci-text"><strong>Phanh thuỷ lực</strong>Dừng khẩn cấp</div></div>
+      <div class="comp-item"><div class="ci-num">4</div><div class="ci-text"><strong>Hộp giảm tốc</strong>Giảm tốc độ</div></div>
+      <div class="comp-item"><div class="ci-num">5</div><div class="ci-text"><strong>Khớp nối cứng</strong>Kết nối trục</div></div>
+      <div class="comp-item"><div class="ci-num">6</div><div class="ci-text"><strong>Pulley chủ động</strong>Đầu đẩy băng</div></div>
+      <div class="comp-item"><div class="ci-num">7</div><div class="ci-text"><strong>CL báo lệch đầu</strong>Bảo vệ lệch băng</div></div>
+      <div class="comp-item"><div class="ci-num">8</div><div class="ci-text"><strong>CL nhánh có tải</strong>Đỡ dây băng</div></div>
+      <div class="comp-item"><div class="ci-num">9</div><div class="ci-text"><strong>Dây băng</strong>Vận chuyển than</div></div>
+      <div class="comp-item"><div class="ci-num">10</div><div class="ci-text"><strong>CL báo lệch đuôi</strong>Bảo vệ lệch băng</div></div>
+      <div class="comp-item"><div class="ci-num">11</div><div class="ci-text"><strong>Hộp chất tải</strong>Nhận than đầu vào</div></div>
+      <div class="comp-item"><div class="ci-num">12</div><div class="ci-text"><strong>CT báo tắc than</strong>Phát hiện tắc</div></div>
+      <div class="comp-item"><div class="ci-num">13</div><div class="ci-text"><strong>Pulley bị động</strong>Đầu kéo trở về</div></div>
+      <div class="comp-item"><div class="ci-num">14</div><div class="ci-text"><strong>Gạt V làm sạch</strong>Mặt băng không tải</div></div>
+      <div class="comp-item"><div class="ci-num">15</div><div class="ci-text"><strong>Khung băng</strong>Kết cấu chịu lực</div></div>
+      <div class="comp-item"><div class="ci-num">16</div><div class="ci-text"><strong>CL nhánh không tải</strong>Đỡ băng trở về</div></div>
+      <div class="comp-item"><div class="ci-num">17</div><div class="ci-text"><strong>Bend pulley</strong>Đổi hướng băng</div></div>
+      <div class="comp-item"><div class="ci-num">18</div><div class="ci-text"><strong>Tạ căng băng</strong>Căng dây băng</div></div>
+      <div class="comp-item"><div class="ci-num">19</div><div class="ci-text"><strong>Hộp dỡ tải</strong>Thoát than đầu ra</div></div>
+      <div class="comp-item"><div class="ci-num">20</div><div class="ci-text"><strong>Snub pulley</strong>Tăng góc ôm</div></div>
+      <div class="comp-item"><div class="ci-num">21</div><div class="ci-text"><strong>Gạt làm sạch</strong>Mặt băng có tải</div></div>
+      <div class="comp-item"><div class="ci-num">22</div><div class="ci-text"><strong>Tấm điều hướng</strong>Hướng dòng than</div></div>
+      <div class="comp-item"><div class="ci-num">23</div><div class="ci-text"><strong>Pulley căng băng</strong>Take-up pulley</div></div>
+    </div>
+    <div class="slide-footer reveal reveal-d5"><span>NM Nhiệt Điện Sông Hậu 1 · PVPGB</span><div class="progress-bar" style="width:80px; --prog:43.3%;"></div><span>13 / 30</span></div>
+  </div>
+</section>
+
+<!-- ───── SLIDE 14: LÀM SẠCH & CĂNG BĂNG ───── -->
+<section class="slide" id="s14" data-title="Làm Sạch & Căng Băng">
+  <div class="kb-layer" style="background:linear-gradient(135deg,#F0F9FF,#EBF5FB,#E8F5E9);"></div>
+  <div class="orb orb-2"></div><div class="orb orb-1"></div>
+  <div class="slide-overlay"></div>
+  <div class="logo-stamp"><svg viewBox="0 0 130 75" xmlns="http://www.w3.org/2000/svg"><rect width="130" height="75" fill="white"/><path d="M32 54 Q38 18 50 12 Q44 28 52 38 Q58 14 70 8 Q64 30 72 42 Q76 20 84 16 Q80 36 74 54 Q62 60 50 60 Q38 60 32 54Z" fill="#00B050"/><path d="M50 60 Q38 60 32 54 Q38 44 50 44 Q62 44 68 54 Q62 60 50 60Z" fill="#00873C" opacity="0.6"/><text x="20" y="70" font-family="Arial,sans-serif" font-size="10" font-weight="900" fill="#1B3A6B" letter-spacing="1.5">PETROVIETNAM</text><text x="48" y="70" dx="-3" dy="-32" font-family="Arial,sans-serif" font-size="13" font-weight="900" fill="#1B3A6B" letter-spacing="2">PVPGB</text></svg><div class="logo-stamp-text"><div class="ls1">PVPGB</div><div class="ls2">NM Sông Hậu 1</div></div></div>
+  <div class="slide-content">
+    <div class="slide-header reveal reveal-d1">
+      <div class="slide-num">14</div>
+      <div><div class="slide-title">Thiết Bị Làm Sạch & Căng Băng Tải</div><div class="slide-sub">Duy trì bề mặt sạch và lực căng băng tối ưu</div></div>
+    </div>
+    <div class="two-col reveal reveal-d2">
+      <div>
+        <div class="section-label blue" style="margin-bottom:8px;">🧹 Hệ thống làm sạch băng</div>
+        <div class="card blue-accent" style="margin-bottom:8px;">
+          <div class="card-title">Làm sạch mặt băng có tải (đầu băng)</div>
+          <div class="card-body">
+            <ul class="info-list blue-list">
+              <li><strong>Primary cleaner</strong>: Loại bỏ 75–85% vật liệu bám bẩn tại pulley chủ động</li>
+              <li><strong>Secondary cleaner</strong>: Loại bỏ phần còn lại sau primary</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card green-accent">
+          <div class="card-title">Làm sạch mặt băng không tải (đuôi băng)</div>
+          <div class="card-body">Gạt chữ V lắp tại đuôi băng và trước thiết bị căng băng. Sử dụng áp lực thấp, không làm hỏng bề mặt dây băng.</div>
+        </div>
+      </div>
+      <div>
+        <div class="section-label green" style="margin-bottom:8px;">⚖️ Hệ thống căng băng (Take-up)</div>
+        <div class="card green-accent" style="margin-bottom:8px;">
+          <div class="card-title">Cấu tạo</div>
+          <div class="card-body">
+            2 con lăn uốn cong (Bend pulley) + 1 con lăn hấp thụ (Take-up pulley) + quả tạ. Tạ căng được dẫn hướng trên thanh ray tích hợp vào khung.
+          </div>
+        </div>
+        <div class="info-box" style="margin-bottom:8px;">
+          <div class="info-box-title">📍 Chủng loại & vị trí</div>
+          <div class="info-box-body">
+            <strong>Căng ngang</strong> (kèm xe căng): BC41/42<br>
+            <strong>Căng đứng</strong>: BC11/12, BC21/22, BC31, BC51, BC61/62, BC71/72, BC81/82
+          </div>
+        </div>
+        <div class="warn-box" style="font-size:11px;">
+          <strong>⚠️ Bảo vệ</strong>Trang bị công tắc giới hạn để cảnh báo khi căng băng quá mức.
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer reveal reveal-d5"><span>NM Nhiệt Điện Sông Hậu 1 · PVPGB</span><div class="progress-bar" style="width:80px; --prog:46.7%;"></div><span>14 / 30</span></div>
+  </div>
+</section>
+
+<!-- ───── SLIDE 15: CỬA CHIA THAN ───── -->
+<section class="slide" id="s15" data-title="Cửa Chia Than">
+  <div class="kb-layer" style="background:linear-gradient(135deg,#E8F5E9,#EBF5FB,#F0F9FF);"></div>
+  <div class="orb orb-3"></div><div class="orb orb-1"></div>
+  <div class="slide-overlay"></div>
+  <div class="logo-stamp"><svg viewBox="0 0 130 75" xmlns="http://www.w3.org/2000/svg"><rect width="130" height="75" fill="white"/><path d="M32 54 Q38 18 50 12 Q44 28 52 38 Q58 14 70 8 Q64 30 72 42 Q76 20 84 16 Q80 36 74 54 Q62 60 50 60 Q38 60 32 54Z" fill="#00B050"/><path d="M50 60 Q38 60 32 54 Q38 44 50 44 Q62 44 68 54 Q62 60 50 60Z" fill="#00873C" opacity="0.6"/><text x="20" y="70" font-family="Arial,sans-serif" font-size="10" font-weight="900" fill="#1B3A6B" letter-spacing="1.5">PETROVIETNAM</text><text x="48" y="70" dx="-3" dy="-32" font-family="Arial,sans-serif" font-size="13" font-weight="900" fill="#1B3A6B" letter-spacing="2">PVPGB</text></svg><div class="logo-stamp-text"><div class="ls1">PVPGB</div><div class="ls2">NM Sông Hậu 1</div></div></div>
+  <div class="slide-content">
+    <div class="slide-header reveal reveal-d1">
+      <div class="slide-num">15</div>
+      <div><div class="slide-title">Cửa Chia Than (Diverter Gate)</div><div class="slide-sub">Hướng dòng than đến tuyến băng tải mong muốn</div></div>
+    </div>
+    <div class="two-col reveal reveal-d2">
+      <div>
+        <div class="section-label blue" style="margin-bottom:8px;">⚙️ Cấu tạo</div>
+        <div class="card blue-accent" style="margin-bottom:10px;">
+          <div class="card-body">
+            <ul class="info-list blue-list">
+              <li><strong>Khung</strong>: Kết cấu chịu lực</li>
+              <li><strong>Cánh lật</strong>: Điều hướng dòng than</li>
+              <li><strong>Motor dẫn động</strong>: Điều khiển cánh lật</li>
+              <li><strong>Công tắc giới hạn</strong>: Báo vị trí cánh lật</li>
+            </ul>
+          </div>
+        </div>
+        <div class="info-box">
+          <div class="info-box-title">✅ Chức năng</div>
+          <div class="info-box-body">Hướng dòng than đến tuyến băng tải mong muốn theo lệnh vận hành, cho phép chọn lựa tuyến trước khi khởi động hệ thống.</div>
+        </div>
+      </div>
+      <div>
+        <div class="section-label navy" style="margin-bottom:8px;">📋 Nguyên tắc vận hành</div>
+        <div class="danger-box" style="margin-bottom:10px;">
+          <strong>❌ Không cho phép</strong>Đổi hướng dòng than trong quá trình vận hành. Vị trí cửa chia phải được chỉnh đúng hướng TRƯỚC KHI khởi động thiết bị.
+        </div>
+        <div class="info-box blue-box">
+          <div class="info-box-title">✅ Ngoại lệ — Tripper Car TC81/82</div>
+          <div class="info-box-body">Riêng cửa chia của Tripper car (TC81/82) được phép chuyển hướng khi đang vận hành để phân phối than vào các bunker theo điều khiển tự động PLC.</div>
+        </div>
+        <div class="stats" style="margin-top:10px;">
+          <div class="stat"><div class="num" style="color:var(--blue);">Auto</div><div class="lbl">Từ màn hình ĐK</div></div>
+          <div class="stat"><div class="num" style="color:var(--green);">Local</div><div class="lbl">Tại bảng ĐK Local</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer reveal reveal-d5"><span>NM Nhiệt Điện Sông Hậu 1 · PVPGB</span><div class="progress-bar" style="width:80px; --prog:50%;"></div><span>15 / 30</span></div>
+  </div>
+</section>
+
+<!-- ───── SLIDE 16: CÂN THAN ───── -->
+<section class="slide" id="s16" data-title="Cân Than (Belt Scale)">
+  <div class="kb-layer" style="background:linear-gradient(135deg,#EBF5FB,#E8F5E9,#F0F9FF);"></div>
+  <div class="orb orb-2"></div><div class="orb orb-3"></div>
+  <div class="slide-overlay"></div>
+  <div class="logo-stamp"><svg viewBox="0 0 130 75" xmlns="http://www.w3.org/2000/svg"><rect width="130" height="75" fill="white"/><path d="M32 54 Q38 18 50 12 Q44 28 52 38 Q58 14 70 8 Q64 30 72 42 Q76 20 84 16 Q80 36 74 54 Q62 60 50 60 Q38 60 32 54Z" fill="#00B050"/><path d="M50 60 Q38 60 32 54 Q38 44 50 44 Q62 44 68 54 Q62 60 50 60Z" fill="#00873C" opacity="0.6"/><text x="20" y="70" font-family="Arial,sans-serif" font-size="10" font-weight="900" fill="#1B3A6B" letter-spacing="1.5">PETROVIETNAM</text><text x="48" y="70" dx="-3" dy="-32" font-family="Arial,sans-serif" font-size="13" font-weight="900" fill="#1B3A6B" letter-spacing="2">PVPGB</text></svg><div class="logo-stamp-text"><div class="ls1">PVPGB</div><div class="ls2">NM Sông Hậu 1</div></div></div>
+  <div class="slide-content">
+    <div class="slide-header reveal reveal-d1">
+      <div class="slide-num">16</div>
+      <div><div class="slide-title">Cân Than (Belt Scale)</div><div class="slide-sub">Đo lưu lượng và tổng lượng than vận chuyển</div></div>
+    </div>
+    <div class="two-col reveal reveal-d2">
+      <div>
+        <div class="section-label blue" style="margin-bottom:8px;">🔩 Cấu tạo hệ thống cân</div>
+        <ul class="info-list blue-list" style="margin-bottom:10px;">
+          <li>Bộ đo trọng lượng <strong>Multibelt BMP</strong></li>
+          <li>Speed Transducer (FGA 20 - RSLE)</li>
+          <li>2 cảm biến trọng lượng <strong>loadcell</strong></li>
+          <li>Bộ <strong>Intecont Opus</strong> — phần mềm đo trọng lượng</li>
+          <li>Bộ modun truyền tín hiệu <strong>Profibus DP</strong></li>
+          <li>Bệ cân trên con lăn trung gian</li>
+        </ul>
+        <div class="info-box blue-box">
+          <div class="info-box-title">📍 Vị trí lắp đặt</div>
+          <div class="info-box-body">Lắp trên băng tải <strong>BC21/22</strong> (đo nhập than) và <strong>BC71/72</strong> (đo cấp than lên bunker)</div>
+        </div>
+      </div>
+      <div>
+        <div class="section-label green" style="margin-bottom:8px;">📐 Nguyên lý & Độ chính xác</div>
+        <div class="card green-accent" style="margin-bottom:10px;">
+          <div class="card-title">Nguyên lý hoạt động</div>
+          <div class="card-body">Loadcell đo khối lượng than/đơn vị chiều dài + Speed transducer đo tốc độ băng → PLC tính toán lưu lượng (t/h) và tổng lượng than.</div>
+        </div>
+        <div class="stats">
+          <div class="stat"><div class="num" style="color:var(--green); font-size:20px;">±0.25%</div><div class="lbl">Độ chính xác thiết kế</div></div>
+          <div class="stat"><div class="num" style="color:var(--blue);">25÷110%</div><div class="lbl">% định mức hoạt động</div></div>
+        </div>
+        <div class="info-box navy-box" style="margin-top:10px;">
+          <div class="info-box-title">🧮 Công thức kiểm tra (Test 30 phút)</div>
+          <div class="info-box-body" style="font-family:monospace; font-size:11px;">
+            Ct = (W × V × 3600 × T) / 1000<br>
+            Error = (Ca − Ct) / Ct × 100%<br>
+            <strong>Đạt: Error ≤ 0.25%</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer reveal reveal-d5"><span>NM Nhiệt Điện Sông Hậu 1 · PVPGB</span><div class="progress-bar" style="width:80px; --prog:53.3%;"></div><span>16 / 30</span></div>
+  </div>
+</section>
+
+<!-- ───── SLIDE 17: MÁY SÀNG CON LĂN ───── -->
+<section class="slide" id="s17" data-title="Máy Sàng Con Lăn">
+  <div class="kb-layer" style="background:linear-gradient(135deg,#F0F9FF,#EBF5FB,#E8F5E9);"></div>
+  <div class="orb orb-1"></div><div class="orb orb-2"></div>
+  <div class="slide-overlay"></div>
+  <div class="logo-stamp"><svg viewBox="0 0 130 75" xmlns="http://www.w3.org/2000/svg"><rect width="130" height="75" fill="white"/><path d="M32 54 Q38 18 50 12 Q44 28 52 38 Q58 14 70 8 Q64 30 72 42 Q76 20 84 16 Q80 36 74 54 Q62 60 50 60 Q38 60 32 54Z" fill="#00B050"/><path d="M50 60 Q38 60 32 54 Q38 44 50 44 Q62 44 68 54 Q62 60 50 60Z" fill="#00873C" opacity="0.6"/><text x="20" y="70" font-family="Arial,sans-serif" font-size="10" font-weight="900" fill="#1B3A6B" letter-spacing="1.5">PETROVIETNAM</text><text x="48" y="70" dx="-3" dy="-32" font-family="Arial,sans-serif" font-size="13" font-weight="900" fill="#1B3A6B" letter-spacing="2">PVPGB</text></svg><div class="logo-stamp-text"><div class="ls1">PVPGB</div><div class="ls2">NM Sông Hậu 1</div></div></div>
+  <div class="slide-content">
+    <div class="slide-header reveal reveal-d1">
+      <div class="slide-num">17</div>
+      <div><div class="slide-title">Máy Sàng Con Lăn (Roller Screen)</div><div class="slide-sub">Lọc than &gt;50mm để đưa vào máy nghiền sơ bộ</div></div>
+    </div>
+    <div class="two-col reveal reveal-d2">
+      <div>
+        <div class="section-label blue" style="margin-bottom:8px;">⚙️ Thông số kỹ thuật</div>
+        <table class="data-table" style="margin-bottom:10px;">
+          <tr><th>Mô tả</th><th>Thông số</th></tr>
+          <tr><td>Chiều rộng</td><td><strong>1400 mm</strong></td></tr>
+          <tr><td>Chiều dài</td><td>3900 mm</td></tr>
+          <tr><td>Cỡ lọt qua sàng</td><td><span class="tag">≤50 mm</span></td></tr>
+          <tr><td>Số con lăn / Tốc độ</td><td>14 cái / 53 v/p</td></tr>
+          <tr><td>Công suất/động cơ</td><td>4 kW × 14</td></tr>
+          <tr><td>Dầu bôi trơn</td><td>160 bar</td></tr>
+          <tr><td>Hãng sản xuất</td><td>FAM</td></tr>
+        </table>
+        <div class="info-box blue-box">
+          <div class="info-box-title">📍 Vị trí</div>
+          <div class="info-box-body">02 máy lắp tại tháp <strong>TT6</strong>, tầng dưới đầu băng tải BC61/62 (P0EBD71 và P0EBD72)</div>
+        </div>
+      </div>
+      <div>
+        <div class="section-label green" style="margin-bottom:8px;">🔄 Nguyên lý & Vận hành</div>
+        <div class="card green-accent" style="margin-bottom:8px;">
+          <div class="card-title">Nguyên lý phân loại than</div>
+          <div class="card-body">
+            <ul class="info-list">
+              <li>Than ≤50mm: rơi xuống BC71/72</li>
+              <li>Than &gt;50mm: chạy thẳng trên mặt sàng → đưa xuống máy nghiền</li>
+              <li>14 con lăn quay cùng chiều tạo dòng than hướng ra cuối sàng</li>
+            </ul>
+          </div>
+        </div>
+        <div class="info-box navy-box" style="margin-bottom:8px;">
+          <div class="info-box-title">⏱️ Bơm mỡ tự động</div>
+          <div class="info-box-body">Áp 160 bar · Chu kỳ 40-60 phút · Mỗi lần bơm 3 phút</div>
+        </div>
+        <div class="warn-box" style="font-size:11px;">
+          <strong>⚠️ Bảo vệ tốc độ thấp</strong>Khi tốc độ bất kỳ trục sàng &lt;90%: dừng → chờ 1s → chạy ngược → chờ 1s → chạy thuận. Nếu vẫn &lt;90% → Stop sàng.
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer reveal reveal-d5"><span>NM Nhiệt Điện Sông Hậu 1 · PVPGB</span><div class="progress-bar" style="width:80px; --prog:56.7%;"></div><span>17 / 30</span></div>
+  </div>
+</section>
+
+<!-- ───── SLIDE 18: MÁY NGHIỀN SƠ BỘ ───── -->
+<section class="slide" id="s18" data-title="Máy Nghiền Sơ Bộ">
+  <div class="kb-layer" style="background:linear-gradient(135deg,#EBF5FB,#F0F9FF,#E8F5E9);"></div>
+  <div class="orb orb-3"></div><div class="orb orb-2"></div>
+  <div class="slide-overlay"></div>
+  <div class="logo-stamp"><svg viewBox="0 0 130 75" xmlns="http://www.w3.org/2000/svg"><rect width="130" height="75" fill="white"/><path d="M32 54 Q38 18 50 12 Q44 28 52 38 Q58 14 70 8 Q64 30 72 42 Q76 20 84 16 Q80 36 74 54 Q62 60 50 60 Q38 60 32 54Z" fill="#00B050"/><path d="M50 60 Q38 60 32 54 Q38 44 50 44 Q62 44 68 54 Q62 60 50 60Z" fill="#00873C" opacity="0.6"/><text x="20" y="70" font-family="Arial,sans-serif" font-size="10" font-weight="900" fill="#1B3A6B" letter-spacing="1.5">PETROVIETNAM</text><text x="48" y="70" dx="-3" dy="-32" font-family="Arial,sans-serif" font-size="13" font-weight="900" fill="#1B3A6B" letter-spacing="2">PVPGB</text></svg><div class="logo-stamp-text"><div class="ls1">PVPGB</div><div class="ls2">NM Sông Hậu 1</div></div></div>
+  <div class="slide-content">
+    <div class="slide-header reveal reveal-d1">
+      <div class="slide-num">18</div>
+      <div><div class="slide-title">Máy Nghiền Sơ Bộ (Pre-crusher)</div><div class="slide-sub">Nghiền than &gt;50mm xuống ≤50mm trước khi lên bunker</div></div>
+    </div>
+    <div class="two-col reveal reveal-d2">
+      <div>
+        <div class="section-label blue" style="margin-bottom:8px;">📊 Thông số kỹ thuật</div>
+        <table class="data-table">
+          <tr><th>Mô tả</th><th>Thông số</th></tr>
+          <tr><td>Model</td><td>SWB 0721 SS-D</td></tr>
+          <tr><td>Năng suất</td><td>350 T/h</td></tr>
+          <tr><td>Tốc độ nghiền</td><td>4.5 m/s</td></tr>
+          <tr><td>Công suất động cơ</td><td><span class="tag">2 × 55 kW</span></td></tr>
+          <tr><td>Đầu vào</td><td>&gt;50 mm</td></tr>
+          <tr><td>Đầu ra</td><td><span class="tag">≤50 mm</span></td></tr>
+          <tr><td>Đường kính con lăn</td><td>700 mm</td></tr>
+          <tr><td>Chiều dài con lăn</td><td>2100 mm</td></tr>
+        </table>
+      </div>
+      <div>
+        <div class="section-label green" style="margin-bottom:8px;">⚙️ Cấu tạo & Nguyên lý</div>
+        <div class="card green-accent" style="margin-bottom:8px;">
+          <div class="card-title">Nguyên lý nghiền</div>
+          <div class="card-body">Than trải đều dọc 2 trục nghiền. 2 trục quay <strong>ngược chiều nhau</strong> (hướng quay ra), kết hợp vách răng nghiền → nghiền nát than ≤50mm.</div>
+        </div>
+        <div class="info-box" style="margin-bottom:8px;">
+          <div class="info-box-title">📍 Vị trí</div>
+          <div class="info-box-body">02 máy tại tháp <strong>TT6</strong>, tầng phía dưới máy sàng (P0EAM71 & P0EAM72)</div>
+        </div>
+        <div class="warn-box" style="font-size:11px;">
+          <strong>⚠️ Xử lý tốc độ thấp</strong>Tốc độ &lt;90% trong 1s → dừng → chờ 4s → chạy lại. Nếu vẫn &lt;90% → Stop máy nghiền và liên động dừng toàn tuyến.
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer reveal reveal-d5"><span>NM Nhiệt Điện Sông Hậu 1 · PVPGB</span><div class="progress-bar" style="width:80px; --prog:60%;"></div><span>18 / 30</span></div>
+  </div>
+</section>
+
+<!-- ───── SLIDE 19: TÁCH KIM LOẠI TỪ TÍNH ───── -->
+<section class="slide" id="s19" data-title="Tách Kim Loại Từ Tính">
+  <div class="kb-layer" style="background:linear-gradient(135deg,#E8F5E9,#EBF5FB,#F0F9FF);"></div>
+  <div class="orb orb-1"></div><div class="orb orb-3"></div>
+  <div class="slide-overlay"></div>
+  <div class="logo-stamp"><svg viewBox="0 0 130 75" xmlns="http://www.w3.org/2000/svg"><rect width="130" height="75" fill="white"/><path d="M32 54 Q38 18 50 12 Q44 28 52 38 Q58 14 70 8 Q64 30 72 42 Q76 20 84 16 Q80 36 74 54 Q62 60 50 60 Q38 60 32 54Z" fill="#00B050"/><path d="M50 60 Q38 60 32 54 Q38 44 50 44 Q62 44 68 54 Q62 60 50 60Z" fill="#00873C" opacity="0.6"/><text x="20" y="70" font-family="Arial,sans-serif" font-size="10" font-weight="900" fill="#1B3A6B" letter-spacing="1.5">PETROVIETNAM</text><text x="48" y="70" dx="-3" dy="-32" font-family="Arial,sans-serif" font-size="13" font-weight="900" fill="#1B3A6B" letter-spacing="2">PVPGB</text></svg><div class="logo-stamp-text"><div class="ls1">PVPGB</div><div class="ls2">NM Sông Hậu 1</div></div></div>
+  <div class="slide-content">
+    <div class="slide-header reveal reveal-d1">
+      <div class="slide-num">19</div>
+      <div><div class="slide-title">Thiết Bị Tách Kim Loại Từ Tính</div><div class="slide-sub">Loại bỏ kim loại có từ tính lẫn trong than</div></div>
+    </div>
+    <div class="two-col reveal reveal-d2">
+      <div>
+        <div class="section-label blue" style="margin-bottom:8px;">📊 Thông số kỹ thuật</div>
+        <table class="data-table" style="margin-bottom:10px;">
+          <tr><th>Mô tả</th><th>Thông số</th></tr>
+          <tr><td>Công suất nam châm</td><td>3.1 – 7.7 kW</td></tr>
+          <tr><td>Điện áp nam châm</td><td>220 VDC</td></tr>
+          <tr><td>Công suất motor</td><td>4 kW</td></tr>
+          <tr><td>Tốc độ băng tải tách</td><td>2.5 m/s</td></tr>
+          <tr><td>Khoảng cách NC-mặt than</td><td>100 mm</td></tr>
+          <tr><td>Hãng sản xuất</td><td>Wagner Magnete</td></tr>
+        </table>
+        <div class="info-box blue-box">
+          <div class="info-box-title">📍 Vị trí lắp đặt</div>
+          <div class="info-box-body">Lắp trên băng tải <strong>BC41/42</strong> và <strong>BC71/72</strong></div>
+        </div>
+      </div>
+      <div>
+        <div class="section-label green" style="margin-bottom:8px;">🔄 Nguyên lý & Bảo vệ</div>
+        <div class="card green-accent" style="margin-bottom:10px;">
+          <div class="card-title">Nguyên lý vận hành</div>
+          <div class="card-body">
+            <ul class="info-list">
+              <li>Khởi động → báo đèn còi → băng tải xả kim loại chạy</li>
+              <li>Nam châm kích hoạt → hút sắt từ dòng than rơi</li>
+              <li>Sắt bám băng tải → di chuyển ra ngoài giới hạn từ tính → rơi xuống thùng chứa</li>
+            </ul>
+          </div>
+        </div>
+        <div class="info-box navy-box">
+          <div class="info-box-title">🛡️ Bảo vệ thiết bị</div>
+          <div class="info-box-body">
+            Báo lệch băng trái/phải · Bảo vệ tốc độ thấp · Nút dừng khẩn · Lỗi nguồn · Liên động với băng tải
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer reveal reveal-d5"><span>NM Nhiệt Điện Sông Hậu 1 · PVPGB</span><div class="progress-bar" style="width:80px; --prog:63.3%;"></div><span>19 / 30</span></div>
+  </div>
+</section>
+
+<!-- ───── SLIDE 20: PHÁT HIỆN KIM LOẠI ───── -->
+<section class="slide" id="s20" data-title="Phát Hiện Kim Loại">
+  <div class="kb-layer" style="background:linear-gradient(135deg,#F0F9FF,#E8F5E9,#EBF5FB);"></div>
+  <div class="orb orb-2"></div><div class="orb orb-1"></div>
+  <div class="slide-overlay"></div>
+  <div class="logo-stamp"><svg viewBox="0 0 130 75" xmlns="http://www.w3.org/2000/svg"><rect width="130" height="75" fill="white"/><path d="M32 54 Q38 18 50 12 Q44 28 52 38 Q58 14 70 8 Q64 30 72 42 Q76 20 84 16 Q80 36 74 54 Q62 60 50 60 Q38 60 32 54Z" fill="#00B050"/><path d="M50 60 Q38 60 32 54 Q38 44 50 44 Q62 44 68 54 Q62 60 50 60Z" fill="#00873C" opacity="0.6"/><text x="20" y="70" font-family="Arial,sans-serif" font-size="10" font-weight="900" fill="#1B3A6B" letter-spacing="1.5">PETROVIETNAM</text><text x="48" y="70" dx="-3" dy="-32" font-family="Arial,sans-serif" font-size="13" font-weight="900" fill="#1B3A6B" letter-spacing="2">PVPGB</text></svg><div class="logo-stamp-text"><div class="ls1">PVPGB</div><div class="ls2">NM Sông Hậu 1</div></div></div>
+  <div class="slide-content">
+    <div class="slide-header reveal reveal-d1">
+      <div class="slide-num">20</div>
+      <div><div class="slide-title">Thiết Bị Phát Hiện Kim Loại</div><div class="slide-sub">Phát hiện cả kim loại từ tính và không từ tính — lắp trên BC71/72</div></div>
+    </div>
+    <div class="two-col reveal reveal-d2">
+      <div>
+        <div class="section-label blue" style="margin-bottom:8px;">📊 Thông số</div>
+        <table class="data-table" style="margin-bottom:10px;">
+          <tr><th>Mô tả</th><th>Thông số</th></tr>
+          <tr><td>Chiều rộng</td><td>1880 mm</td></tr>
+          <tr><td>Chiều cao</td><td>600 mm</td></tr>
+          <tr><td>Nguồn điện</td><td>100-240V/50-60Hz</td></tr>
+          <tr><td>Tốc độ băng</td><td>0.3 – 6.0 m/s</td></tr>
+          <tr><td>Nhiệt độ môi trường</td><td>-20°C đến +55°C</td></tr>
+        </table>
+        <div class="info-box blue-box">
+          <div class="info-box-title">📍 Vị trí</div>
+          <div class="info-box-body">Lắp trên <strong>BC71/72</strong>, ngay sau máy tách kim loại từ tính</div>
+        </div>
+      </div>
+      <div>
+        <div class="section-label green" style="margin-bottom:8px;">🔄 Quy trình xử lý khi phát hiện</div>
+        <div class="flow" style="flex-direction:column; align-items:flex-start; gap:4px; margin-bottom:10px;">
+          <div class="flow-step navy">Cảm biến phát hiện kim loại</div><div class="flow-arr">↓</div>
+          <div class="flow-step">Relay điều khiển tác động</div><div class="flow-arr">↓</div>
+          <div class="flow-step" style="border-color:#E74C3C; color:#C0392B;">Túi rơi định vị tác động + Dừng BC71/72</div><div class="flow-arr">↓</div>
+          <div class="flow-step">Loại bỏ kim loại bằng tay</div><div class="flow-arr">↓</div>
+          <div class="flow-step green">Reset → Khởi động lại băng tải</div>
+        </div>
+        <div class="info-box navy-box">
+          <div class="info-box-title">🛡️ Liên động bảo vệ</div>
+          <div class="info-box-body">Khi phát hiện kim loại → dừng BC71/72 → liên động dừng tất cả thiết bị trước trên tuyến</div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer reveal reveal-d5"><span>NM Nhiệt Điện Sông Hậu 1 · PVPGB</span><div class="progress-bar" style="width:80px; --prog:66.7%;"></div><span>20 / 30</span></div>
+  </div>
+</section>
+
+<!-- ───── SLIDE 21: HỆ THỐNG LẤY MẪU ───── -->
+<section class="slide" id="s21" data-title="Hệ Thống Lấy Mẫu">
+  <div class="kb-layer" style="background:linear-gradient(135deg,#EBF5FB,#E8F5E9,#F0F9FF);"></div>
+  <div class="orb orb-1"></div><div class="orb orb-3"></div>
+  <div class="slide-overlay"></div>
+  <div class="logo-stamp"><svg viewBox="0 0 130 75" xmlns="http://www.w3.org/2000/svg"><rect width="130" height="75" fill="white"/><path d="M32 54 Q38 18 50 12 Q44 28 52 38 Q58 14 70 8 Q64 30 72 42 Q76 20 84 16 Q80 36 74 54 Q62 60 50 60 Q38 60 32 54Z" fill="#00B050"/><path d="M50 60 Q38 60 32 54 Q38 44 50 44 Q62 44 68 54 Q62 60 50 60Z" fill="#00873C" opacity="0.6"/><text x="20" y="70" font-family="Arial,sans-serif" font-size="10" font-weight="900" fill="#1B3A6B" letter-spacing="1.5">PETROVIETNAM</text><text x="48" y="70" dx="-3" dy="-32" font-family="Arial,sans-serif" font-size="13" font-weight="900" fill="#1B3A6B" letter-spacing="2">PVPGB</text></svg><div class="logo-stamp-text"><div class="ls1">PVPGB</div><div class="ls2">NM Sông Hậu 1</div></div></div>
+  <div class="slide-content">
+    <div class="slide-header reveal reveal-d1">
+      <div class="slide-num">21</div>
+      <div><div class="slide-title">Hệ Thống Lấy Mẫu Than</div><div class="slide-sub">Lấy mẫu từ BC71/72 để kiểm tra chất lượng than</div></div>
+    </div>
+    <div class="two-col reveal reveal-d2">
+      <div>
+        <div class="section-label blue" style="margin-bottom:8px;">🔧 Cấu tạo hệ thống</div>
+        <div class="comp-grid" style="grid-template-columns:1fr; gap:6px;">
+          <div class="comp-item"><div class="ci-num" style="background:var(--blue); min-width:26px; font-size:9px;">0.55kW</div><div class="ci-text"><strong>Đầu lấy mẫu kiểu búa (×2)</strong>Lấy mẫu từ BC71/72</div></div>
+          <div class="comp-item"><div class="ci-num" style="background:var(--navy); min-width:26px; font-size:9px;">0.37kW</div><div class="ci-text"><strong>Băng tải định lượng</strong>Cấp đều cho máy nghiền mẫu</div></div>
+          <div class="comp-item"><div class="ci-num" style="background:var(--green); min-width:26px; font-size:9px;">11kW</div><div class="ci-text"><strong>Máy nghiền con lăn đơn</strong>75mm → 10mm</div></div>
+          <div class="comp-item"><div class="ci-num" style="background:var(--blue); min-width:26px; font-size:9px;">0.25kW</div><div class="ci-text"><strong>Bộ chia mẫu (×2)</strong>Tỉ lệ 1:8 đến 1:34</div></div>
+          <div class="comp-item"><div class="ci-num" style="background:var(--navy); min-width:26px; font-size:9px;">0.12kW</div><div class="ci-text"><strong>Bộ gom mẫu</strong>8 thùng × 10kg/thùng</div></div>
+          <div class="comp-item"><div class="ci-num" style="background:var(--green); min-width:26px; font-size:9px;">0.55kW</div><div class="ci-text"><strong>Băng tải gàu</strong>Trả than thừa về BC71/72</div></div>
+          <div class="comp-item"><div class="ci-num" style="background:var(--blue); min-width:26px; font-size:9px;">0.37kW</div><div class="ci-text"><strong>Băng tải thuận/nghịch</strong>Đổ về BC71 hoặc BC72</div></div>
+        </div>
+      </div>
+      <div>
+        <div class="section-label green" style="margin-bottom:8px;">📋 Thông số & Vận hành</div>
+        <div class="stats" style="margin-bottom:10px;">
+          <div class="stat"><div class="num" style="color:var(--green);">75mm</div><div class="lbl">Kích thước than đầu vào</div></div>
+          <div class="stat"><div class="num" style="color:var(--blue);">10mm</div><div class="lbl">Kích thước sau nghiền</div></div>
+          <div class="stat"><div class="num" style="color:var(--navy);">10kg</div><div class="lbl">Lượng mẫu/thùng</div></div>
+        </div>
+        <div class="info-box" style="margin-bottom:8px;">
+          <div class="info-box-title">🔄 Trình tự lấy mẫu</div>
+          <div class="info-box-body" style="font-size:11px;">
+            BC71 hoặc BC72 đang chạy → Búa lấy mẫu quay → Than qua máy nghiền mẫu → Bộ chia sơ/thứ cấp → Bộ gom 8 thùng → Than thừa qua băng tải gàu → băng thuận/nghịch → trả về BC71/72
+          </div>
+        </div>
+        <div class="info-box blue-box">
+          <div class="info-box-title">⚙️ Điều kiện vận hành</div>
+          <div class="info-box-body">Hệ thống <strong>chỉ chạy</strong> khi một trong hai BC71 hoặc BC72 đang hoạt động. Phải chọn trước BC71 hay BC72 và chọn đầu ra thuận/nghịch.</div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer reveal reveal-d5"><span>NM Nhiệt Điện Sông Hậu 1 · PVPGB</span><div class="progress-bar" style="width:80px; --prog:70%;"></div><span>21 / 30</span></div>
+  </div>
+</section>
+
+<!-- ───── SLIDE 22: TRIPPER CAR ───── -->
+<section class="slide" id="s22" data-title="Tripper Car">
+  <div class="kb-layer" style="background:linear-gradient(135deg,#F0F9FF,#EBF5FB,#E8F5E9);"></div>
+  <div class="orb orb-2"></div><div class="orb orb-1"></div>
+  <div class="slide-overlay"></div>
+  <div class="logo-stamp"><svg viewBox="0 0 130 75" xmlns="http://www.w3.org/2000/svg"><rect width="130" height="75" fill="white"/><path d="M32 54 Q38 18 50 12 Q44 28 52 38 Q58 14 70 8 Q64 30 72 42 Q76 20 84 16 Q80 36 74 54 Q62 60 50 60 Q38 60 32 54Z" fill="#00B050"/><path d="M50 60 Q38 60 32 54 Q38 44 50 44 Q62 44 68 54 Q62 60 50 60Z" fill="#00873C" opacity="0.6"/><text x="20" y="70" font-family="Arial,sans-serif" font-size="10" font-weight="900" fill="#1B3A6B" letter-spacing="1.5">PETROVIETNAM</text><text x="48" y="70" dx="-3" dy="-32" font-family="Arial,sans-serif" font-size="13" font-weight="900" fill="#1B3A6B" letter-spacing="2">PVPGB</text></svg><div class="logo-stamp-text"><div class="ls1">PVPGB</div><div class="ls2">NM Sông Hậu 1</div></div></div>
+  <div class="slide-content">
+    <div class="slide-header reveal reveal-d1">
+      <div class="slide-num">22</div>
+      <div><div class="slide-title">Tripper Car — Phân Phối Than Vào Bunker</div><div class="slide-sub">P0EAD81/82 — Tự động cấp than đến từng bunker theo mức đặt</div></div>
+    </div>
+    <div class="two-col reveal reveal-d2">
+      <div>
+        <div class="section-label blue" style="margin-bottom:8px;">📊 Thông số kỹ thuật</div>
+        <table class="data-table">
+          <tr><th>Mô tả</th><th>Thông số</th></tr>
+          <tr><td>Công suất</td><td><span class="tag">850 T/h</span></td></tr>
+          <tr><td>Chiều rộng băng</td><td>1000 mm</td></tr>
+          <tr><td>Chiều dài Tripper</td><td>22 m</td></tr>
+          <tr><td>Chiều cao Tripper</td><td>5.7 m</td></tr>
+          <tr><td>Hành trình di chuyển</td><td>142 m (max)</td></tr>
+          <tr><td>Tốc độ di chuyển</td><td>10 m/min</td></tr>
+          <tr><td>Khoảng cách ray</td><td>1.9 m</td></tr>
+          <tr><td>Số bánh xe / dẫn động</td><td>6 / 4 bánh</td></tr>
+          <tr><td>Motor di chuyển</td><td>4 × 2.2 kW</td></tr>
+        </table>
+      </div>
+      <div>
+        <div class="section-label green" style="margin-bottom:8px;">🔄 Nguyên lý vận hành tự động</div>
+        <ul class="info-list" style="margin-bottom:8px; font-size:12px;">
+          <li>Mức bunker &lt;20% → Tripper car di chuyển đến cấp than lên 40%</li>
+          <li>Mức 40% đạt → chuyển sang bunker tiếp theo</li>
+          <li>Chênh lệch mức các bunker → di chuyển 12 m/min</li>
+          <li>Toàn bộ bunker đầy + bunker E2 đầy → băng tải dừng</li>
+          <li>Sau khi cấp xong → về vị trí giữa 2 tổ máy</li>
+        </ul>
+        <div class="info-box" style="margin-bottom:8px;">
+          <div class="info-box-title">📡 Đo mức bunker</div>
+          <div class="info-box-body">Cảm biến siêu âm (phía trên trần bunker) + 4 loadcell đo trọng lượng bunker</div>
+        </div>
+        <div class="warn-box" style="font-size:11px;">
+          <strong>⚠️ Lưu ý</strong>TC phục vụ tất cả bunker <strong>trừ bunker E2</strong>. Vị trí chính xác xác định qua encoder trên bánh xe.
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer reveal reveal-d5"><span>NM Nhiệt Điện Sông Hậu 1 · PVPGB</span><div class="progress-bar" style="width:80px; --prog:73.3%;"></div><span>22 / 30</span></div>
+  </div>
+</section>
+
+<!-- ───── SLIDE 23: HỆ THỐNG HÚT BỤI ───── -->
+<section class="slide" id="s23" data-title="Hệ Thống Hút Bụi">
+  <div class="kb-layer" style="background:linear-gradient(135deg,#EBF5FB,#F0F9FF,#E8F5E9);"></div>
+  <div class="orb orb-3"></div><div class="orb orb-2"></div>
+  <div class="slide-overlay"></div>
+  <div class="logo-stamp"><svg viewBox="0 0 130 75" xmlns="http://www.w3.org/2000/svg"><rect width="130" height="75" fill="white"/><path d="M32 54 Q38 18 50 12 Q44 28 52 38 Q58 14 70 8 Q64 30 72 42 Q76 20 84 16 Q80 36 74 54 Q62 60 50 60 Q38 60 32 54Z" fill="#00B050"/><path d="M50 60 Q38 60 32 54 Q38 44 50 44 Q62 44 68 54 Q62 60 50 60Z" fill="#00873C" opacity="0.6"/><text x="20" y="70" font-family="Arial,sans-serif" font-size="10" font-weight="900" fill="#1B3A6B" letter-spacing="1.5">PETROVIETNAM</text><text x="48" y="70" dx="-3" dy="-32" font-family="Arial,sans-serif" font-size="13" font-weight="900" fill="#1B3A6B" letter-spacing="2">PVPGB</text></svg><div class="logo-stamp-text"><div class="ls1">PVPGB</div><div class="ls2">NM Sông Hậu 1</div></div></div>
+  <div class="slide-content">
+    <div class="slide-header reveal reveal-d1">
+      <div class="slide-num">23</div>
+      <div><div class="slide-title">Hệ Thống Hút Bụi Than</div><div class="slide-sub">Kiểm soát bụi tại tháp máy nghiền và bunker</div></div>
+    </div>
+    <div class="two-col reveal reveal-d2">
+      <div>
+        <div class="section-label blue" style="margin-bottom:8px;">🌬️ Vị trí hút bụi</div>
+        <div class="card blue-accent" style="margin-bottom:10px;">
+          <div class="card-title">Tại tháp TT6 (02 máy hút bụi)</div>
+          <div class="card-body">
+            <ul class="info-list blue-list">
+              <li>2 đầu hút tại đầu BC61/62</li>
+              <li>2 đầu hút tại 2 máy sàng EBD71/72</li>
+              <li>4 đầu hút tại đuôi BC71/72</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card green-accent">
+          <div class="card-title">Tại khu vực Bunker S1, S2</div>
+          <div class="card-body">
+            <ul class="info-list">
+              <li>05 đầu hút bụi cho 05 bunker Tổ máy 1</li>
+              <li>05 đầu hút bụi cho 05 bunker Tổ máy 2</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="section-label green" style="margin-bottom:8px;">🔧 Cấu tạo hệ thống hút bụi</div>
+        <div class="comp-grid" style="grid-template-columns:1fr 1fr; gap:6px; margin-bottom:10px;">
+          <div class="comp-item"><div class="ci-num">1</div><div class="ci-text"><strong>Quạt hút</strong>Tạo áp suất âm</div></div>
+          <div class="comp-item"><div class="ci-num">2</div><div class="ci-text"><strong>Bin lọc + túi vải</strong>Lọc bụi than</div></div>
+          <div class="comp-item"><div class="ci-num">3</div><div class="ci-text"><strong>Khí nén giũ túi</strong>Tự động làm sạch</div></div>
+          <div class="comp-item"><div class="ci-num">4</div><div class="ci-text"><strong>Van xoay</strong>Khoá gió & cấp liệu</div></div>
+          <div class="comp-item"><div class="ci-num">5</div><div class="ci-text"><strong>Van tay</strong>Điều chỉnh đầu hút</div></div>
+          <div class="comp-item"><div class="ci-num">6</div><div class="ci-text"><strong>Vít tải liệu</strong>Thải bụi thu hồi</div></div>
+        </div>
+        <div class="info-box navy-box">
+          <div class="info-box-title">💡 Mục đích</div>
+          <div class="info-box-body">Hút bụi than tại tháp máy nghiền và bunker S1/S2 khi Tripper car cấp vào các bunker, đảm bảo an toàn môi trường lao động.</div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer reveal reveal-d5"><span>NM Nhiệt Điện Sông Hậu 1 · PVPGB</span><div class="progress-bar" style="width:80px; --prog:76.7%;"></div><span>23 / 30</span></div>
+  </div>
+</section>
+
+<!-- ───── SLIDE 24: LIÊN ĐỘNG BẢO VỆ ───── -->
+<section class="slide" id="s24" data-title="Liên Động Bảo Vệ">
+  <div class="kb-layer" style="background:linear-gradient(135deg,#EBF5FB,#E8F5E9,#F0F9FF);"></div>
+  <div class="orb orb-1"></div><div class="orb orb-3"></div>
+  <div class="slide-overlay"></div>
+  <div class="logo-stamp"><svg viewBox="0 0 130 75" xmlns="http://www.w3.org/2000/svg"><rect width="130" height="75" fill="white"/><path d="M32 54 Q38 18 50 12 Q44 28 52 38 Q58 14 70 8 Q64 30 72 42 Q76 20 84 16 Q80 36 74 54 Q62 60 50 60 Q38 60 32 54Z" fill="#00B050"/><path d="M50 60 Q38 60 32 54 Q38 44 50 44 Q62 44 68 54 Q62 60 50 60Z" fill="#00873C" opacity="0.6"/><text x="20" y="70" font-family="Arial,sans-serif" font-size="10" font-weight="900" fill="#1B3A6B" letter-spacing="1.5">PETROVIETNAM</text><text x="48" y="70" dx="-3" dy="-32" font-family="Arial,sans-serif" font-size="13" font-weight="900" fill="#1B3A6B" letter-spacing="2">PVPGB</text></svg><div class="logo-stamp-text"><div class="ls1">PVPGB</div><div class="ls2">NM Sông Hậu 1</div></div></div>
+  <div class="slide-content">
+    <div class="slide-header reveal reveal-d1">
+      <div class="slide-num">24</div>
+      <div><div class="slide-title">Liên Động Bảo Vệ Hệ Thống</div><div class="slide-sub">Nguyên tắc: thiết bị phía trước liên động dừng khi thiết bị phía sau sự cố</div></div>
+    </div>
+    <div class="two-col reveal reveal-d2">
+      <div>
+        <div class="section-label blue" style="margin-bottom:8px;">🔗 Chế độ Phá đống (Reclaming)</div>
+        <div class="card blue-accent" style="margin-bottom:8px;">
+          <div class="card-title">Tripper Car TC81/82 trip → dừng:</div>
+          <div class="card-body" style="font-size:11px;">BC81/82 → BC71/72 → EAM71/72 (Nghiền) → EBD71/72 (Sàng) → BC61/62 → BC51 → BC41/42 → S/R41/42</div>
+        </div>
+        <div class="card blue-accent">
+          <div class="card-title">Máy nghiền EAM71/72 trip → dừng:</div>
+          <div class="card-body" style="font-size:11px;">Sàng EBD71/72 → BC61/62 → BC51 → BC41/42 → S/R41/42</div>
+        </div>
+      </div>
+      <div>
+        <div class="section-label navy" style="margin-bottom:8px;">⚠️ Chế độ Bypass</div>
+        <div class="card navy-accent" style="margin-bottom:8px;">
+          <div class="card-title">TC81/82 trip (Bypass) → dừng toàn tuyến:</div>
+          <div class="card-body" style="font-size:11px;">BC81/82 → BC71/72 → EAM71/72 → EBD71/72 → BC61/62 → BC51 → BC41/42 → BC31 → BC21/22 → BC11/12 → CSU01/02</div>
+        </div>
+        <div class="info-box navy-box">
+          <div class="info-box-title">📋 Nguyên tắc liên động</div>
+          <div class="info-box-body" style="font-size:11px;">
+            <ul class="info-list navy-list">
+              <li>Thiết bị phía sau (đích) trip → các thiết bị phía trước dừng theo</li>
+              <li>Bypass: phạm vi dừng rộng hơn (toàn tuyến từ CSU)</li>
+              <li>E-Stop tác động: dừng ngay lập tức toàn tuyến</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="warn-box reveal reveal-d4" style="margin-top:8px;">
+      <strong>⚠️ Các tín hiệu bảo vệ chung</strong>
+      Lệch băng trái/phải · Tốc độ thấp · Tắc than (mức cao phễu) · Dừng khẩn E-Stop · Lỗi nguồn · Quá nhiệt động cơ
+    </div>
+    <div class="slide-footer reveal reveal-d5"><span>NM Nhiệt Điện Sông Hậu 1 · PVPGB</span><div class="progress-bar" style="width:80px; --prog:80%;"></div><span>24 / 30</span></div>
+  </div>
+</section>
+
+<!-- ───── SLIDE 25: CHẾ ĐỘ ĐIỀU KHIỂN ───── -->
+<section class="slide" id="s25" data-title="Chế Độ Điều Khiển">
+  <div class="kb-layer" style="background:linear-gradient(135deg,#F0F9FF,#E8F5E9,#EBF5FB);"></div>
+  <div class="orb orb-2"></div><div class="orb orb-3"></div>
+  <div class="slide-overlay"></div>
+  <div class="logo-stamp"><svg viewBox="0 0 130 75" xmlns="http://www.w3.org/2000/svg"><rect width="130" height="75" fill="white"/><path d="M32 54 Q38 18 50 12 Q44 28 52 38 Q58 14 70 8 Q64 30 72 42 Q76 20 84 16 Q80 36 74 54 Q62 60 50 60 Q38 60 32 54Z" fill="#00B050"/><path d="M50 60 Q38 60 32 54 Q38 44 50 44 Q62 44 68 54 Q62 60 50 60Z" fill="#00873C" opacity="0.6"/><text x="20" y="70" font-family="Arial,sans-serif" font-size="10" font-weight="900" fill="#1B3A6B" letter-spacing="1.5">PETROVIETNAM</text><text x="48" y="70" dx="-3" dy="-32" font-family="Arial,sans-serif" font-size="13" font-weight="900" fill="#1B3A6B" letter-spacing="2">PVPGB</text></svg><div class="logo-stamp-text"><div class="ls1">PVPGB</div><div class="ls2">NM Sông Hậu 1</div></div></div>
+  <div class="slide-content">
+    <div class="slide-header reveal reveal-d1">
+      <div class="slide-num">25</div>
+      <div><div class="slide-title">Chế Độ Điều Khiển Hệ Thống</div><div class="slide-sub">Remote Auto/Manual và Local — ưu tiên điều khiển</div></div>
+    </div>
+    <div class="cards reveal reveal-d2">
+      <div class="card blue-accent">
+        <div class="card-icon">🖥️</div>
+        <div class="card-title">Remote — Auto</div>
+        <div class="card-body">
+          Điều khiển từ màn hình DCS/PLC trung tâm. Hệ thống tự động chọn tuyến, khởi động theo trình tự ngược (từ cuối về đầu), giám sát liên động bảo vệ. <strong>Chế độ vận hành bình thường.</strong>
+        </div>
+      </div>
+      <div class="card green-accent">
+        <div class="card-icon">🕹️</div>
+        <div class="card-title">Remote — Manual</div>
+        <div class="card-body">
+          Điều khiển từ màn hình, vận hành từng thiết bị riêng lẻ. Sử dụng khi thử nghiệm hoặc khi sự cố một thiết bị. Máy nghiền EAM: có thể điều khiển riêng từng trục.
+        </div>
+      </div>
+      <div class="card navy-accent">
+        <div class="card-icon">📱</div>
+        <div class="card-title">Local</div>
+        <div class="card-body">
+          Điều khiển tại bảng điều khiển Local gắn trực tiếp trên thiết bị. Chỉ dùng khi <strong>sửa chữa, bảo dưỡng</strong>. Switch Local/Remote trên tủ điện thiết bị.
+        </div>
+      </div>
+    </div>
+    <div class="info-box navy-box reveal reveal-d3" style="margin-top:10px;">
+      <div class="info-box-title">🔄 Trình tự khởi động tuyến (Ngược từ đích đến nguồn)</div>
+      <div class="info-box-body" style="font-size:12px;">
+        Máy sàng: khởi động từ trục sàng cuối → trục đầu (cách 3 giây mỗi trục) &nbsp;|&nbsp; Toàn tuyến: Tripper/Bunker → BC81/82 → BC71/72 → Nghiền → Sàng → BC61/62... → CSU
+      </div>
+    </div>
+    <div class="slide-footer reveal reveal-d5"><span>NM Nhiệt Điện Sông Hậu 1 · PVPGB</span><div class="progress-bar" style="width:80px; --prog:83.3%;"></div><span>25 / 30</span></div>
+  </div>
+</section>
+
+<!-- ───── SLIDE 26: AN TOÀN VẬN HÀNH ───── -->
+<section class="slide" id="s26" data-title="An Toàn Vận Hành">
+  <div class="kb-layer" style="background:linear-gradient(135deg,#FEF9E7,#EBF5FB,#E8F5E9);"></div>
+  <div class="orb orb-1"></div><div class="orb orb-2"></div>
+  <div class="slide-overlay"></div>
+  <div class="logo-stamp"><svg viewBox="0 0 130 75" xmlns="http://www.w3.org/2000/svg"><rect width="130" height="75" fill="white"/><path d="M32 54 Q38 18 50 12 Q44 28 52 38 Q58 14 70 8 Q64 30 72 42 Q76 20 84 16 Q80 36 74 54 Q62 60 50 60 Q38 60 32 54Z" fill="#00B050"/><path d="M50 60 Q38 60 32 54 Q38 44 50 44 Q62 44 68 54 Q62 60 50 60Z" fill="#00873C" opacity="0.6"/><text x="20" y="70" font-family="Arial,sans-serif" font-size="10" font-weight="900" fill="#1B3A6B" letter-spacing="1.5">PETROVIETNAM</text><text x="48" y="70" dx="-3" dy="-32" font-family="Arial,sans-serif" font-size="13" font-weight="900" fill="#1B3A6B" letter-spacing="2">PVPGB</text></svg><div class="logo-stamp-text"><div class="ls1">PVPGB</div><div class="ls2">NM Sông Hậu 1</div></div></div>
+  <div class="slide-content">
+    <div class="slide-header reveal reveal-d1">
+      <div class="slide-num">26</div>
+      <div><div class="slide-title">An Toàn Vận Hành</div><div class="slide-sub">Quy định an toàn và thiết bị bảo vệ trên hệ thống băng tải</div></div>
+    </div>
+    <div class="two-col reveal reveal-d2">
+      <div>
+        <div class="section-label navy" style="background:#E74C3C; margin-bottom:8px;">🚫 Tuyệt đối không</div>
+        <div class="danger-box" style="margin-bottom:8px;">
+          <strong>❌ Các hành vi cấm</strong>
+          <ul class="info-list" style="margin-top:6px; color:#922B21;">
+            <li>Đổi hướng cửa chia than khi đang vận hành (trừ TC81/82)</li>
+            <li>Tiếp cận vùng nguy hiểm khi băng tải đang chạy</li>
+            <li>Bỏ qua tín hiệu cảnh báo lệch băng hoặc tắc than</li>
+            <li>Bỏ qua tín hiệu kim loại phát hiện — phải dừng ngay</li>
+            <li>Khởi động lại hệ thống khi chưa xác định rõ nguyên nhân sự cố</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <div class="section-label green" style="margin-bottom:8px;">✅ Quy trình an toàn</div>
+        <div class="info-box" style="margin-bottom:8px;">
+          <div class="info-box-title">🔑 Trước khi vận hành</div>
+          <div class="info-box-body" style="font-size:11px;">
+            <ul class="info-list">
+              <li>Kiểm tra dây cáp dừng khẩn (Pull cord) dọc băng tải</li>
+              <li>Kiểm tra tình trạng thiết bị làm sạch, căng băng</li>
+              <li>Xác nhận cửa chia than đúng vị trí theo tuyến chọn</li>
+              <li>Đảm bảo không có người trong vùng nguy hiểm</li>
+              <li>Kiểm tra mức dầu/mỡ bôi trơn các thiết bị</li>
+            </ul>
+          </div>
+        </div>
+        <div class="warn-box" style="font-size:11px;">
+          <strong>⚠️ Hệ thống dừng khẩn</strong>
+          Dây kéo dừng khẩn (Pull cord/E-Stop rope) lắp dọc theo toàn bộ chiều dài băng tải — kéo tại bất kỳ vị trí nào sẽ dừng ngay băng tải.
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer reveal reveal-d5"><span>NM Nhiệt Điện Sông Hậu 1 · PVPGB</span><div class="progress-bar" style="width:80px; --prog:86.7%;"></div><span>26 / 30</span></div>
+  </div>
+</section>
+
+<!-- ───── SLIDE 27: KIỂM TRA TRƯỚC VẬN HÀNH ───── -->
+<section class="slide" id="s27" data-title="Kiểm Tra Trước Vận Hành">
+  <div class="kb-layer" style="background:linear-gradient(135deg,#E8F5E9,#EBF5FB,#F0F9FF);"></div>
+  <div class="orb orb-1"></div><div class="orb orb-3"></div>
+  <div class="slide-overlay"></div>
+  <div class="logo-stamp"><svg viewBox="0 0 130 75" xmlns="http://www.w3.org/2000/svg"><rect width="130" height="75" fill="white"/><path d="M32 54 Q38 18 50 12 Q44 28 52 38 Q58 14 70 8 Q64 30 72 42 Q76 20 84 16 Q80 36 74 54 Q62 60 50 60 Q38 60 32 54Z" fill="#00B050"/><path d="M50 60 Q38 60 32 54 Q38 44 50 44 Q62 44 68 54 Q62 60 50 60Z" fill="#00873C" opacity="0.6"/><text x="20" y="70" font-family="Arial,sans-serif" font-size="10" font-weight="900" fill="#1B3A6B" letter-spacing="1.5">PETROVIETNAM</text><text x="48" y="70" dx="-3" dy="-32" font-family="Arial,sans-serif" font-size="13" font-weight="900" fill="#1B3A6B" letter-spacing="2">PVPGB</text></svg><div class="logo-stamp-text"><div class="ls1">PVPGB</div><div class="ls2">NM Sông Hậu 1</div></div></div>
+  <div class="slide-content">
+    <div class="slide-header reveal reveal-d1">
+      <div class="slide-num">27</div>
+      <div><div class="slide-title">Kiểm Tra Trước Khi Vận Hành</div><div class="slide-sub">Checklist kiểm tra toàn hệ thống trước ca vận hành</div></div>
+    </div>
+    <div class="two-col reveal reveal-d2">
+      <div>
+        <div class="section-label blue" style="margin-bottom:8px;">🔍 Kiểm tra băng tải</div>
+        <ul class="info-list blue-list" style="font-size:12px; margin-bottom:10px;">
+          <li>Kiểm tra tình trạng dây băng: không rách, không bị lệch</li>
+          <li>Kiểm tra thiết bị căng băng: tạ căng đúng vị trí</li>
+          <li>Kiểm tra thiết bị làm sạch: primary/secondary cleaner còn đủ áp lực</li>
+          <li>Kiểm tra con lăn: không có con lăn bị kẹt hoặc hỏng</li>
+          <li>Kiểm tra hộp chất tải: không có than tắc đọng</li>
+        </ul>
+        <div class="section-label green" style="margin-bottom:8px;">⚙️ Kiểm tra thiết bị phụ trợ</div>
+        <ul class="info-list" style="font-size:12px;">
+          <li>Máy sàng: kiểm tra 14 con lăn và hệ thống bôi trơn</li>
+          <li>Máy nghiền: kiểm tra răng nghiền và hệ thống mỡ (bình dự trữ ≥50%)</li>
+          <li>Tách sắt: kiểm tra băng tải tách và nguồn nam châm</li>
+          <li>Cân than: kiểm tra loadcell và cảm biến tốc độ</li>
+        </ul>
+      </div>
+      <div>
+        <div class="section-label navy" style="margin-bottom:8px;">🗺️ Kiểm tra tuyến & cửa chia</div>
+        <ul class="info-list navy-list" style="font-size:12px; margin-bottom:10px;">
+          <li>Xác định tuyến vận hành (A1/A2/A3/A4 hoặc B1/B2/B3/B4)</li>
+          <li>Kiểm tra vị trí cửa chia than — đúng hướng theo tuyến đã chọn</li>
+          <li>Tripper car: kiểm tra vị trí và đường ray</li>
+          <li>Xác nhận mức bunker trước khi cấp (phá đống)</li>
+        </ul>
+        <div class="section-label navy" style="background:#E67E22; margin-bottom:8px;">⚠️ Kiểm tra an toàn</div>
+        <ul class="info-list" style="font-size:12px; color:#7D6608;">
+          <li>Kiểm tra dây kéo dừng khẩn (Pull cord) toàn tuyến</li>
+          <li>Xác nhận tất cả cửa chắn an toàn đã đóng</li>
+          <li>Thông báo vận hành qua bộ đàm trước khi khởi động</li>
+          <li>Kiểm tra hệ thống hút bụi sẵn sàng hoạt động</li>
+        </ul>
+      </div>
+    </div>
+    <div class="slide-footer reveal reveal-d5"><span>NM Nhiệt Điện Sông Hậu 1 · PVPGB</span><div class="progress-bar" style="width:80px; --prog:90%;"></div><span>27 / 30</span></div>
+  </div>
+</section>
+
+<!-- ───── SLIDE 28: XỬ LÝ SỰ CỐ ───── -->
+<section class="slide" id="s28" data-title="Xử Lý Sự Cố">
+  <div class="kb-layer" style="background:linear-gradient(135deg,#FDEDEC,#EBF5FB,#E8F5E9);"></div>
+  <div class="orb orb-2"></div><div class="orb orb-1"></div>
+  <div class="slide-overlay"></div>
+  <div class="logo-stamp"><svg viewBox="0 0 130 75" xmlns="http://www.w3.org/2000/svg"><rect width="130" height="75" fill="white"/><path d="M32 54 Q38 18 50 12 Q44 28 52 38 Q58 14 70 8 Q64 30 72 42 Q76 20 84 16 Q80 36 74 54 Q62 60 50 60 Q38 60 32 54Z" fill="#00B050"/><path d="M50 60 Q38 60 32 54 Q38 44 50 44 Q62 44 68 54 Q62 60 50 60Z" fill="#00873C" opacity="0.6"/><text x="20" y="70" font-family="Arial,sans-serif" font-size="10" font-weight="900" fill="#1B3A6B" letter-spacing="1.5">PETROVIETNAM</text><text x="48" y="70" dx="-3" dy="-32" font-family="Arial,sans-serif" font-size="13" font-weight="900" fill="#1B3A6B" letter-spacing="2">PVPGB</text></svg><div class="logo-stamp-text"><div class="ls1">PVPGB</div><div class="ls2">NM Sông Hậu 1</div></div></div>
+  <div class="slide-content">
+    <div class="slide-header reveal reveal-d1">
+      <div class="slide-num">28</div>
+      <div><div class="slide-title">Xử Lý Sự Cố Thường Gặp</div><div class="slide-sub">Nhận biết triệu chứng và biện pháp xử lý ban đầu</div></div>
+    </div>
+    <div class="reveal reveal-d2" style="flex:1; overflow:auto;">
+      <table class="data-table">
+        <thead>
+          <tr><th>Sự cố</th><th>Triệu chứng / Tín hiệu</th><th>Xử lý ban đầu</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Lệch băng</strong></td>
+            <td>Alarm lệch trái/phải, băng cọ vào khung</td>
+            <td>Dừng băng tải, kiểm tra con lăn định hướng, căn chỉnh tạ căng</td>
+          </tr>
+          <tr>
+            <td><strong>Tắc than</strong></td>
+            <td>Alarm mức cao hộp chất tải, cảm biến tắc than</td>
+            <td>Giảm lưu lượng CSU/ĐPĐ, dừng tuyến, thông tắc thủ công</td>
+          </tr>
+          <tr>
+            <td><strong>Phát hiện kim loại</strong></td>
+            <td>Alarm báo kim loại, BC71/72 dừng</td>
+            <td>Dừng toàn tuyến, tìm và loại bỏ kim loại, Reset → khởi động lại</td>
+          </tr>
+          <tr>
+            <td><strong>Máy sàng tốc độ thấp</strong></td>
+            <td>Alarm tốc độ &lt;90% trục sàng</td>
+            <td>Hệ thống tự xử lý. Nếu Stop: kiểm tra trục bị nghẹt, báo bảo dưỡng</td>
+          </tr>
+          <tr>
+            <td><strong>Máy nghiền tốc độ thấp</strong></td>
+            <td>Alarm tốc độ &lt;90% trục nghiền 1s</td>
+            <td>Tự restart. Nếu vẫn lỗi: kiểm tra nghẹt than, báo bảo dưỡng</td>
+          </tr>
+          <tr>
+            <td><strong>Căng băng bất thường</strong></td>
+            <td>Alarm công tắc giới hạn căng băng</td>
+            <td>Dừng băng, kiểm tra tạ căng, kiểm tra độ dài dây băng</td>
+          </tr>
+          <tr>
+            <td><strong>Tripper car lỗi vị trí</strong></td>
+            <td>Alarm encoder, không di chuyển đúng bunker</td>
+            <td>Chuyển Manual, di chuyển về vị trí home, kiểm tra ray và bánh xe</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="slide-footer reveal reveal-d5"><span>NM Nhiệt Điện Sông Hậu 1 · PVPGB</span><div class="progress-bar" style="width:80px; --prog:93.3%;"></div><span>28 / 30</span></div>
+  </div>
+</section>
+
+<!-- ───── SLIDE 29: BẢO DƯỠNG ĐỊNH KỲ ───── -->
+<section class="slide" id="s29" data-title="Bảo Dưỡng Định Kỳ">
+  <div class="kb-layer" style="background:linear-gradient(135deg,#EBF5FB,#E8F5E9,#F0F9FF);"></div>
+  <div class="orb orb-3"></div><div class="orb orb-2"></div>
+  <div class="slide-overlay"></div>
+  <div class="logo-stamp"><svg viewBox="0 0 130 75" xmlns="http://www.w3.org/2000/svg"><rect width="130" height="75" fill="white"/><path d="M32 54 Q38 18 50 12 Q44 28 52 38 Q58 14 70 8 Q64 30 72 42 Q76 20 84 16 Q80 36 74 54 Q62 60 50 60 Q38 60 32 54Z" fill="#00B050"/><path d="M50 60 Q38 60 32 54 Q38 44 50 44 Q62 44 68 54 Q62 60 50 60Z" fill="#00873C" opacity="0.6"/><text x="20" y="70" font-family="Arial,sans-serif" font-size="10" font-weight="900" fill="#1B3A6B" letter-spacing="1.5">PETROVIETNAM</text><text x="48" y="70" dx="-3" dy="-32" font-family="Arial,sans-serif" font-size="13" font-weight="900" fill="#1B3A6B" letter-spacing="2">PVPGB</text></svg><div class="logo-stamp-text"><div class="ls1">PVPGB</div><div class="ls2">NM Sông Hậu 1</div></div></div>
+  <div class="slide-content">
+    <div class="slide-header reveal reveal-d1">
+      <div class="slide-num">29</div>
+      <div><div class="slide-title">Bảo Dưỡng & Bôi Trơn Định Kỳ</div><div class="slide-sub">Chu kỳ bảo dưỡng và các thông số bôi trơn quan trọng</div></div>
+    </div>
+    <div class="two-col reveal reveal-d2">
+      <div>
+        <div class="section-label blue" style="margin-bottom:8px;">🔧 Bôi trơn tự động</div>
+        <table class="data-table" style="margin-bottom:10px;">
+          <tr><th>Thiết bị</th><th>Áp suất</th><th>Chu kỳ</th><th>Thời gian bơm</th></tr>
+          <tr><td>Máy sàng EBD71/72</td><td>160 bar</td><td>40-60 phút</td><td>3 phút</td></tr>
+          <tr><td>Máy nghiền EAM71/72</td><td>200 bar</td><td>40-60 phút</td><td>3 phút</td></tr>
+        </table>
+        <div class="info-box blue-box">
+          <div class="info-box-title">📊 Bình dự trữ mỡ máy nghiền</div>
+          <div class="info-box-body">Dung tích: <strong>15 lít</strong> · Lưu lượng: 7.5 cm³/phút · Cần kiểm tra mức mỡ thường xuyên trong ca vận hành</div>
+        </div>
+      </div>
+      <div>
+        <div class="section-label green" style="margin-bottom:8px;">📋 Kiểm tra định kỳ theo ca</div>
+        <ul class="info-list" style="font-size:12px; margin-bottom:10px;">
+          <li>Quan sát tình trạng băng tải (lệch, rách, bong tróc)</li>
+          <li>Kiểm tra nhiệt độ động cơ và hộp giảm tốc</li>
+          <li>Kiểm tra tiếng ồn bất thường từ con lăn, pulley</li>
+          <li>Kiểm tra tình trạng thiết bị làm sạch băng</li>
+          <li>Ghi chép thông số vận hành: lưu lượng, tốc độ, dòng điện động cơ</li>
+          <li>Kiểm tra mức dầu bôi trơn hộp giảm tốc</li>
+        </ul>
+        <div class="warn-box" style="font-size:11px;">
+          <strong>⚠️ Calibration cân than</strong>Cân BC21/22 và BC71/72 phải được Calibration định kỳ và kiểm tra độ chính xác theo quy trình test 30 phút. Sai số cho phép ≤0.25%.
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer reveal reveal-d5"><span>NM Nhiệt Điện Sông Hậu 1 · PVPGB</span><div class="progress-bar" style="width:80px; --prog:96.7%;"></div><span>29 / 30</span></div>
+  </div>
+</section>
+
+<!-- ───── SLIDE 30: TỔNG KẾT ───── -->
+<section class="slide" id="s30" data-title="Tổng Kết">
+  <div class="kb-layer" style="background:linear-gradient(135deg,#E8F5E9,#EBF5FB,#D6EAF8);"></div>
+  <div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div>
+  <div class="slide-overlay"></div>
+  <div class="logo-stamp"><svg viewBox="0 0 130 75" xmlns="http://www.w3.org/2000/svg"><rect width="130" height="75" fill="white"/><path d="M32 54 Q38 18 50 12 Q44 28 52 38 Q58 14 70 8 Q64 30 72 42 Q76 20 84 16 Q80 36 74 54 Q62 60 50 60 Q38 60 32 54Z" fill="#00B050"/><path d="M50 60 Q38 60 32 54 Q38 44 50 44 Q62 44 68 54 Q62 60 50 60Z" fill="#00873C" opacity="0.6"/><text x="20" y="70" font-family="Arial,sans-serif" font-size="10" font-weight="900" fill="#1B3A6B" letter-spacing="1.5">PETROVIETNAM</text><text x="48" y="70" dx="-3" dy="-32" font-family="Arial,sans-serif" font-size="13" font-weight="900" fill="#1B3A6B" letter-spacing="2">PVPGB</text></svg><div class="logo-stamp-text"><div class="ls1">PVPGB</div><div class="ls2">NM Sông Hậu 1</div></div></div>
+  <div class="slide-content">
+    <div class="slide-header reveal reveal-d1">
+      <div class="slide-num">30</div>
+      <div><div class="slide-title">Tổng Kết & Lưu Ý Quan Trọng</div><div class="slide-sub">Những điểm then chốt VHV băng tải than cần nắm vững</div></div>
+    </div>
+    <div class="two-col reveal reveal-d2">
+      <div>
+        <div class="section-label green" style="margin-bottom:8px;">✅ Kiến thức cốt lõi</div>
+        <div class="card green-accent" style="margin-bottom:8px;">
+          <div class="card-title">Hệ thống & Tuyến</div>
+          <div class="card-body" style="font-size:12px;">
+            14 BC · 10 tuyến chính (A1-A4, B1-B4, C1-C2) · 3 luồng: đánh đống (1700t/h), phá đống (850t/h), bypass (850t/h, chỉ khi sự cố)
+          </div>
+        </div>
+        <div class="card blue-accent">
+          <div class="card-title">Thiết bị phụ trợ</div>
+          <div class="card-body" style="font-size:12px;">
+            Sàng EBD71/72 (≤50mm) → Nghiền EAM71/72 (2×55kW) → Tách sắt BC41/42&71/72 → Phát hiện KL BC71/72 → Cân BC21/22&71/72 → TC81/82
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="section-label navy" style="background:#E74C3C; margin-bottom:8px;">⚡ Điểm then chốt</div>
+        <ul class="info-list navy-list" style="font-size:12px; margin-bottom:10px;">
+          <li><strong>Liên động ngược</strong>: thiết bị sau trip → tất cả thiết bị trước dừng theo</li>
+          <li><strong>Khởi động ngược</strong>: từ đích (bunker/kho) ngược về nguồn (CSU)</li>
+          <li><strong>Cửa chia</strong>: phải đúng vị trí TRƯỚC khi khởi động</li>
+          <li><strong>Bypass</strong>: chỉ dùng khi sự cố, không phải chế độ thường xuyên</li>
+          <li><strong>Kim loại phát hiện</strong>: phải dừng, tìm, loại bỏ thủ công trước khi chạy lại</li>
+        </ul>
+        <div class="info-box" style="background:linear-gradient(135deg,#E8F8EE,#D5F5E3);">
+          <div class="info-box-title">🎓 Chúc các anh/chị thi đạt kết quả tốt!</div>
+          <div class="info-box-body" style="font-size:12px;">Tài liệu: Báo cáo tìm hiểu hệ thống BC than — Lê Trí Linh, 08/2020 · PVPGB Sông Hậu 1</div>
+        </div>
+      </div>
+    </div>
+    <div class="stats reveal reveal-d4">
+      <div class="stat"><div class="num" style="color:var(--navy);">14</div><div class="lbl">Băng tải than</div></div>
+      <div class="stat"><div class="num" style="color:var(--blue);">10</div><div class="lbl">Tuyến chính</div></div>
+      <div class="stat"><div class="num" style="color:var(--green);">1700</div><div class="unit">t/h</div><div class="lbl">CS nhập than</div></div>
+      <div class="stat"><div class="num" style="color:var(--blue);">850</div><div class="unit">t/h</div><div class="lbl">CS cấp bunker</div></div>
+      <div class="stat"><div class="num" style="color:var(--green);">75</div><div class="unit">mm</div><div class="lbl">Hạt than max</div></div>
+      <div class="stat"><div class="num" style="color:var(--navy);">50</div><div class="unit">mm</div><div class="lbl">Sau sàng/nghiền</div></div>
+    </div>
+    <div class="slide-footer reveal reveal-d5"><span>NM Nhiệt Điện Sông Hậu 1 · PVPGB</span><div class="progress-bar" style="width:80px; --prog:100%;"></div><span>30 / 30</span></div>
+  </div>
+</section>
+
+</main>
+
+<script>
+// Build sidebar nav
+const slides = document.querySelectorAll('.slide');
+const nav = document.getElementById('sidebar-nav');
+slides.forEach((s, i) => {
+  const item = document.createElement('div');
+  item.className = 'nav-item';
+  item.dataset.idx = i;
+  item.innerHTML = `<span class="nav-num">${i+1}</span><span>${s.dataset.title || 'Slide '+(i+1)}</span>`;
+  item.addEventListener('click', () => {
+    s.scrollIntoView({ behavior: 'smooth' });
+  });
+  nav.appendChild(item);
+});
+
+// IntersectionObserver for active nav + reveal
+const navItems = document.querySelectorAll('.nav-item');
+const revealEls = document.querySelectorAll('.reveal');
+
+const obsSlide = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting && e.intersectionRatio > 0.5) {
+      const idx = Array.from(slides).indexOf(e.target);
+      navItems.forEach((n,i) => n.classList.toggle('active', i === idx));
+      // Scroll nav item into view
+      if (navItems[idx]) {
+        navItems[idx].scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      }
+    }
+  });
+}, { threshold: 0.5 });
+
+slides.forEach(s => obsSlide.observe(s));
+
+const obsReveal = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.15 });
+
+revealEls.forEach(el => obsReveal.observe(el));
+</script>
+</body>
+</html>
